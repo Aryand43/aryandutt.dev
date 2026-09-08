@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { ViewTransitions } from "next-view-transitions";
 
 import { JsonLd } from "@/components/json-ld";
+import { ScrollBackground } from "@/components/scroll-background";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -67,6 +68,7 @@ export default function RootLayout({
       <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
         <body className="min-h-dvh">
           <JsonLd />
+          <ScrollBackground />
           <ScrollProgress />
 
           <a
