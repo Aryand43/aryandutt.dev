@@ -2,8 +2,16 @@
 
 import * as React from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
+
+import { DebrisBurst, type DebrisConfig } from "@/components/effects/debris-burst";
+import { ImpactBus } from "@/components/effects/impact-bus";
+import {
+  ImpactEffects,
+  type ImpactConfig,
+} from "@/components/effects/impact-effects";
+import { ParticlePool } from "@/components/effects/particle-pool";
 
 import {
   connections,
@@ -28,16 +36,43 @@ const COLOR = {
 
 const ARC_SEGMENTS = 64;
 
+/** Impacts the globe absorbs before it breaks apart. */
+const HITS_TO_DESTROY = 5;
+/** Seconds the globe stays broken before reassembling itself. */
+const REBUILD_DELAY = 2.8;
+
+const IMPACT_CONFIG: ImpactConfig = {
+  color: COLOR.node,
+  size: 0.03,
+  hit: { count: 90, speed: 1.5, spread: 0.55 },
+  big: { count: 420, speed: 2.5, spread: 0.85 },
+  flash: { decay: 0.26, intensity: 6, distance: 5 },
+};
+
+const DEBRIS_CONFIG: DebrisConfig = {
+  count: 14,
+  lifetime: 2.4,
+  innerRadius: GLOBE_RADIUS * 0.55,
+  scale: { min: 0.035, max: 0.085 },
+  speed: { min: 0.8, max: 2.1 },
+  color: "#20262e",
+  emissive: COLOR.accent,
+  emissiveIntensity: 0.09,
+};
+
 type SceneProps = {
   animate: boolean;
   onHover: (location: GlobeLocation | null) => void;
   activeId: string | null;
 };
 
-/** Rotation pauses while the pointer is over the canvas. A node moving away
- *  from the cursor as you reach for it is the fastest way to make an
- *  interactive globe feel broken. */
+/**
+ * Rotation pauses while the pointer is over the canvas. A node moving away
+ * from the cursor as you reach for it is the fastest way to make an
+ * interactive globe feel broken.
+ */
 const PausedContext = React.createContext<React.RefObject<boolean> | null>(null);
+
 
 /**
  * Continents, drawn as a dot matrix.
@@ -113,9 +148,15 @@ function Atmosphere() {
  * hidden, but it is now lit rather than flat: a single directional light gives
  * the terminator that makes the shape read as a globe instead of a disc.
  */
-function Ocean() {
+function Ocean({
+  onImpact,
+}: {
+  onImpact: (event: ThreeEvent<MouseEvent>) => void;
+}) {
   return (
-    <mesh>
+    // Also the impact target: the solid ocean sphere is the only thing worth
+    // raycasting against, since dot clouds and thin rings are awkward to hit.
+    <mesh onClick={onImpact}>
       <sphereGeometry args={[GLOBE_RADIUS * 0.997, 64, 64]} />
       <meshStandardMaterial
         color={COLOR.ocean}
@@ -315,18 +356,53 @@ function Arc({
   );
 }
 
-function Globe({ animate, onHover, activeId }: SceneProps) {
+function Globe({
+  animate,
+  onHover,
+  activeId,
+  hits,
+  destroyed,
+  onImpact,
+}: SceneProps & {
+  hits: number;
+  destroyed: boolean;
+  onImpact: (event: ThreeEvent<MouseEvent>) => void;
+}) {
   const group = React.useRef<THREE.Group>(null);
   const paused = React.useContext(PausedContext);
+  const shake = React.useRef(0);
 
-  useFrame((_, delta) => {
-    if (!animate || !group.current || paused?.current) return;
-    group.current.rotation.y += delta * 0.055;
+  React.useEffect(() => {
+    if (hits > 0) shake.current = 1;
+  }, [hits]);
+
+  useFrame((state, delta) => {
+    const node = group.current;
+    if (!node) return;
+
+    if (animate && !paused?.current) node.rotation.y += delta * 0.055;
+
+    // Impact recoil, decaying back to rest. Kept small: this is a hero
+    // element, not a toy, and a big shake would read as broken layout.
+    if (shake.current > 0) {
+      shake.current = Math.max(0, shake.current - delta * 4);
+      const k = shake.current * 0.028;
+      const t = state.clock.elapsedTime * 46;
+      node.position.set(Math.sin(t) * k, Math.cos(t * 1.3) * k, 0);
+      node.scale.setScalar(1 - shake.current * 0.028);
+    } else if (node.position.lengthSq() > 0) {
+      node.position.set(0, 0, 0);
+      node.scale.setScalar(1);
+    }
   });
+
+  // Sphere, arcs and nodes leave together on the final hit; the burst and the
+  // debris cover the cut.
+  if (destroyed) return null;
 
   return (
     <group ref={group} rotation={[0.32, -1.15, 0.12]}>
-      <Ocean />
+      <Ocean onImpact={onImpact} />
       <LandPoints />
       <Graticule />
       <Atmosphere />
@@ -366,6 +442,60 @@ export default function GlobeScene({
 }: SceneProps) {
   const paused = React.useRef(false);
 
+  const bus = React.useMemo(() => new ImpactBus(), []);
+  const particles = React.useMemo(
+    () =>
+      new ParticlePool({
+        capacity: 900,
+        life: { min: 0.4, max: 1 },
+        gravity: 0.35,
+      }),
+    [],
+  );
+
+  const [hits, setHits] = React.useState(0);
+  const [cycle, setCycle] = React.useState(0);
+
+  const destroyed = hits >= HITS_TO_DESTROY;
+
+  /*
+   * Auto-rebuild. The globe is the hero's centrepiece, so it cannot stay
+   * broken: it reassembles itself a beat after the burst clears, with no
+   * control for the visitor to find or miss.
+   */
+  React.useEffect(() => {
+    if (!destroyed) return;
+
+    const timer = window.setTimeout(
+      () => {
+        setHits(0);
+        setCycle((value) => value + 1);
+        bus.requestReset();
+      },
+      animate ? REBUILD_DELAY * 1000 : 600,
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [animate, bus, destroyed]);
+
+  const handleImpact = React.useCallback(
+    (event: ThreeEvent<MouseEvent>) => {
+      event.stopPropagation();
+      if (destroyed) return;
+
+      const point = event.point.clone();
+
+      bus.push({
+        point,
+        normal: point.clone().normalize(),
+        big: hits + 1 >= HITS_TO_DESTROY,
+      });
+
+      setHits((value) => Math.min(HITS_TO_DESTROY, value + 1));
+    },
+    [bus, destroyed, hits],
+  );
+
   return (
     <Canvas
       onPointerEnter={() => {
@@ -381,11 +511,31 @@ export default function GlobeScene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ background: "transparent" }}
     >
-      <ambientLight intensity={0.85} />
-      <directionalLight position={[3, 2, 4]} intensity={1.5} />
+      <ambientLight intensity={0.6} />
       <PausedContext.Provider value={paused}>
-        <Globe animate={animate} onHover={onHover} activeId={activeId} />
+        <Globe
+          animate={animate}
+          onHover={onHover}
+          activeId={activeId}
+          hits={hits}
+          destroyed={destroyed}
+          onImpact={handleImpact}
+        />
       </PausedContext.Provider>
+
+      <DebrisBurst
+        active={destroyed}
+        resetKey={cycle}
+        animate={animate}
+        config={DEBRIS_CONFIG}
+      />
+      <ImpactEffects
+        bus={bus}
+        particles={particles}
+        animate={animate}
+        config={IMPACT_CONFIG}
+      />
+
       <OrbitControls
         enableZoom={false}
         enablePan={false}

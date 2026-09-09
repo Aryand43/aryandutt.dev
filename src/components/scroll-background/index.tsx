@@ -3,6 +3,8 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 
+import { useCapability } from "@/components/effects/use-capability";
+
 /**
  * The WebGL layer is code-split and never server rendered, so nothing here
  * touches the critical path: no markup, no Three.js, no work before paint.
@@ -76,7 +78,7 @@ function detectTier(): Tier {
 }
 
 export function ScrollBackground() {
-  const [tier, setTier] = React.useState<Tier>("pending");
+  const tier = useCapability<Tier>(detectTier, "pending");
   const progress = useScrollProgress();
 
   const reducedMotion = React.useSyncExternalStore(
@@ -90,24 +92,6 @@ export function ScrollBackground() {
     () => false,
   );
 
-  React.useEffect(() => {
-    // Decided after first paint, with a timeout so a busy or backgrounded tab
-    // cannot leave the decision pending forever.
-    const schedule =
-      typeof window.requestIdleCallback === "function"
-        ? (cb: () => void) => window.requestIdleCallback(cb, { timeout: 1500 })
-        : (cb: () => void) => window.setTimeout(cb, 250);
-
-    const handle = schedule(() => setTier(detectTier()));
-
-    return () => {
-      if (typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(handle as number);
-      } else {
-        window.clearTimeout(handle as number);
-      }
-    };
-  }, []);
 
   if (tier !== "on") return null;
 

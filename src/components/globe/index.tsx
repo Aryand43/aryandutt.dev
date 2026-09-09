@@ -3,6 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 
+import { useCapability } from "@/components/effects/use-capability";
 import { GlobeFallback } from "./globe-fallback";
 import { locations, plottedRoleCount, type GlobeLocation } from "@/lib/data/locations";
 
@@ -40,7 +41,7 @@ function detectCapability(): Capability {
 }
 
 export function Globe() {
-  const [capability, setCapability] = React.useState<Capability>("pending");
+  const capability = useCapability<Capability>(detectCapability, "pending");
   const [active, setActive] = React.useState<GlobeLocation | null>(null);
 
   const reducedMotion = React.useSyncExternalStore(
@@ -54,26 +55,6 @@ export function Globe() {
     () => false,
   );
 
-  React.useEffect(() => {
-    // Defer past first paint so nothing here blocks the hero, but never wait
-    // indefinitely: idle callbacks do not fire in a backgrounded or throttled
-    // tab, which would leave the globe stuck on the fallback forever.
-    const useIdle = typeof window.requestIdleCallback === "function";
-
-    const handle = useIdle
-      ? window.requestIdleCallback(() => setCapability(detectCapability()), {
-          timeout: 1200,
-        })
-      : window.setTimeout(() => setCapability(detectCapability()), 200);
-
-    return () => {
-      if (useIdle) {
-        window.cancelIdleCallback(handle as number);
-      } else {
-        window.clearTimeout(handle as number);
-      }
-    };
-  }, []);
 
   return (
     <div className="relative aspect-square w-full">
