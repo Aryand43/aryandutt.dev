@@ -106,9 +106,15 @@ export class ParticlePool {
   /**
    * Advance every live particle. Returns true when anything is still alive,
    * which lets the caller stop asking for frames once the scene settles.
+   *
+   * `tint` may be a single colour or a ramp sampled across each particle's
+   * life, which is what turns a spark into a flame: white-hot at birth,
+   * cooling through orange to red before it dies.
    */
-  step(delta: number, base: THREE.Color): boolean {
+  step(delta: number, tint: THREE.Color | THREE.Color[]): boolean {
     let alive = false;
+    const ramp = Array.isArray(tint) ? tint : null;
+    const flat = ramp ? null : (tint as THREE.Color);
 
     for (let i = 0; i < this.capacity; i += 1) {
       const remaining = this.life[i] ?? 0;
@@ -152,9 +158,27 @@ export class ParticlePool {
       const fade = next / (this.maxLife[i] || 1);
       const eased = fade * fade;
 
-      this.colors[i3] = base.r * eased;
-      this.colors[i3 + 1] = base.g * eased;
-      this.colors[i3 + 2] = base.b * eased;
+      if (flat) {
+        this.colors[i3] = flat.r * eased;
+        this.colors[i3 + 1] = flat.g * eased;
+        this.colors[i3 + 2] = flat.b * eased;
+        continue;
+      }
+
+      // Sample the ramp by age, then apply the same fade. Written out rather
+      // than using Color.lerp so the loop allocates nothing.
+      const stops = ramp as THREE.Color[];
+      const age = 1 - fade;
+      const scaled = age * (stops.length - 1);
+      const index = Math.min(stops.length - 2, Math.floor(scaled));
+      const blend = scaled - index;
+
+      const from = stops[index] ?? stops[0]!;
+      const to = stops[index + 1] ?? from;
+
+      this.colors[i3] = (from.r + (to.r - from.r) * blend) * eased;
+      this.colors[i3 + 1] = (from.g + (to.g - from.g) * blend) * eased;
+      this.colors[i3 + 2] = (from.b + (to.b - from.b) * blend) * eased;
     }
 
     return alive;

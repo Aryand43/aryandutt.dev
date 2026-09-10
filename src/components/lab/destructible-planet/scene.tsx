@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 
 import { DebrisBurst, type DebrisConfig } from "@/components/effects/debris-burst";
+import { FireBurst, type FireConfig } from "@/components/effects/fire-burst";
 import { ImpactBus } from "@/components/effects/impact-bus";
 import {
   ImpactEffects,
@@ -15,6 +16,7 @@ import { ParticlePool } from "@/components/effects/particle-pool";
 import {
   COLOR,
   DEBRIS_COUNT,
+  FIRE,
   DEBRIS_LIFETIME,
   FLASH_DECAY,
   HITS_TO_DESTROY,
@@ -41,6 +43,18 @@ const IMPACT_CONFIG: ImpactConfig = {
   hit: { count: PARTICLES_PER_HIT, speed: 2.1, spread: 0.55 },
   big: { count: PARTICLES_ON_DESTROY, speed: 3.4, spread: 0.85 },
   flash: { decay: FLASH_DECAY, intensity: 9, distance: 7 },
+};
+
+const FIRE_CONFIG: FireConfig = {
+  capacity: FIRE.capacity,
+  countAtImpact: FIRE.countAtImpact,
+  countAround: FIRE.countAround,
+  seedCount: FIRE.seedCount,
+  radius: PLANET_RADIUS * 0.85,
+  speed: FIRE.speed,
+  size: FIRE.size,
+  life: FIRE.life,
+  buoyancy: FIRE.buoyancy,
 };
 
 const DEBRIS_CONFIG: DebrisConfig = {
@@ -223,6 +237,14 @@ export default function DestructiblePlanetScene({
         resetKey={resetNonce}
         animate={animate}
         config={DEBRIS_CONFIG}
+      />
+      {/* Fire sits between the debris and the sparks: it observes the same
+          impact bus, so nothing above it had to change. */}
+      <FireBurst
+        bus={bus}
+        animate={animate}
+        config={FIRE_CONFIG}
+        resetKey={resetNonce}
       />
       <ImpactEffects
         bus={bus}

@@ -2,7 +2,9 @@ import { ROTATION, latLngToXYZ } from "./projection";
 import { connections, getLocation, locations } from "@/lib/data/locations";
 
 const SIZE = 320;
-const R = 128;
+// Matches the 3D framing after the camera pull-in: the sphere slightly
+// overfills its box rather than sitting inside it.
+const R = 150;
 const CX = SIZE / 2;
 const CY = SIZE / 2;
 
@@ -40,7 +42,7 @@ export function GlobeFallback() {
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className="h-full w-full"
+      className="h-full w-full overflow-visible"
       role="img"
       aria-label="Simplified globe showing Singapore connected to Cambridge, Massachusetts and London."
     >

@@ -6,6 +6,7 @@ import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 
 import { DebrisBurst, type DebrisConfig } from "@/components/effects/debris-burst";
+import { FireBurst, type FireConfig } from "@/components/effects/fire-burst";
 import { ImpactBus } from "@/components/effects/impact-bus";
 import {
   ImpactEffects,
@@ -47,6 +48,26 @@ const IMPACT_CONFIG: ImpactConfig = {
   hit: { count: 90, speed: 1.5, spread: 0.55 },
   big: { count: 420, speed: 2.5, spread: 0.85 },
   flash: { decay: 0.26, intensity: 6, distance: 5 },
+};
+
+/*
+ * Fire for the globe break-up.
+ *
+ * Deliberately smaller and shorter-lived than the lab's: the hero runs a
+ * monochrome-plus-cyan palette, so warm colour here is a guest. It reads as
+ * heat on the break-up frame and is gone before it can register as a second
+ * accent.
+ */
+const FIRE_CONFIG: FireConfig = {
+  capacity: 600,
+  countAtImpact: 170,
+  countAround: 260,
+  seedCount: 16,
+  radius: GLOBE_RADIUS * 0.85,
+  speed: 1.1,
+  size: 0.085,
+  life: { min: 0.7, max: 1.5 },
+  buoyancy: -0.4,
 };
 
 const DEBRIS_CONFIG: DebrisConfig = {
@@ -505,7 +526,22 @@ export default function GlobeScene({
         paused.current = false;
         onHover(null);
       }}
-      camera={{ position: [0, 0, 3.1], fov: 38 }}
+      /*
+        3.2, not closer. The canvas is square, so any distance that overfills
+        the frame crops the sphere on all four sides at once and it stops
+        reading as a sphere: it becomes a rounded blob. Visible height is
+        2*d*tan(19deg), so the sphere (diameter 2) fills 1/(d*0.3443) of it.
+        2.7 fills 108% and crops; 3.0 fills 97% but clips the atmosphere rim,
+        which sits at 1.045x radius. 3.2 fills ~91%, leaving the whole globe
+        and its rim inside the frame.
+
+        The size increase comes from the container instead (22rem to 34rem),
+        which grows the globe without touching its silhouette.
+
+        Radius stays 1, so every coordinate, arc and node in `locations.ts`
+        keeps working untouched.
+      */
+      camera={{ position: [0, 0, 3.2], fov: 38 }}
       // Cap DPR: past 2x the extra pixels cost far more than they show.
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
@@ -528,6 +564,12 @@ export default function GlobeScene({
         resetKey={cycle}
         animate={animate}
         config={DEBRIS_CONFIG}
+      />
+      <FireBurst
+        bus={bus}
+        animate={animate}
+        config={FIRE_CONFIG}
+        resetKey={cycle}
       />
       <ImpactEffects
         bus={bus}

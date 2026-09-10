@@ -33,13 +33,13 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-5xl px-6">
       {/* ---------------------------------------------- Hero */}
-      <section className="relative pt-16 pb-14 sm:pt-20">
+      <section className="relative overflow-visible pt-16 pb-14 sm:pt-20">
         <div
           aria-hidden
           className="grid-field pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[32rem] [mask-image:radial-gradient(70%_55%_at_35%_0%,black,transparent)]"
         />
 
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_34rem] lg:gap-4">
           {/* Copy column. Deliberately sparse: name, one sentence, three actions. */}
           <div className="relative z-10">
             <p className="label animate-fade">{siteConfig.role}</p>
@@ -75,8 +75,18 @@ export default function HomePage() {
           </div>
 
           {/* Globe. Decorative framing, informative content, never a blocker. */}
+          {/*
+            The globe is allowed to run past the container on wide screens:
+            the negative margin alone does nothing while `w-full` pins the box
+            to its grid track, so the width is widened by the same amount it is
+            pulled right. The pair together let it overhang toward the viewport
+            edge, reading as a backdrop rather than a boxed widget.
+
+            Below `lg` it stays fully contained: bleeding on a phone just buys
+            horizontal scroll.
+          */}
           <div
-            className="animate-fade relative mx-auto w-full max-w-sm lg:max-w-none"
+            className="animate-fade relative mx-auto w-full max-w-sm sm:max-w-md lg:w-[calc(100%_+_12vw)] lg:max-w-none lg:-mr-[12vw]"
             style={{ animationDelay: "240ms" }}
           >
             <Globe />

@@ -22,6 +22,27 @@ export const DEBRIS_LIFETIME = 2.6;
 /** Seconds a particle lives. Everything self-clears well inside 3s. */
 export const PARTICLE_LIFE = { min: 0.45, max: 1.15 } as const;
 
+/**
+ * Fire layer, emitted only on the break-up. Sized so the flame pool plus the
+ * spark pool together stay under 2200 live particles.
+ */
+export const FIRE = {
+  capacity: 700,
+  /*
+   * Counts are the other half of keeping fire looking like fire. Dense
+   * additive clusters wash out to white no matter how warm the colour is, so
+   * the flame reads better thin than thick.
+   */
+  countAtImpact: 230,
+  countAround: 400,
+  seedCount: 26,
+  speed: 1.7,
+  size: 0.125,
+  life: { min: 0.8, max: 1.8 },
+  /** Negative gravity: flames rise instead of falling like debris. */
+  buoyancy: -0.42,
+} as const;
+
 /** Flash light decay, in seconds. */
 export const FLASH_DECAY = 0.28;
 
