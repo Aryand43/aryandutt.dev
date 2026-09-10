@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { experience } from "@/lib/data/experience";
 import { featuredProjects } from "@/lib/data/projects";
 import { getAllPosts } from "@/lib/writing";
-import { affiliations, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 
 const PREVIEW_ROLES = [
@@ -106,20 +106,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Credibility strip. Every entry is supported by the record. */}
-        <div
-          className="animate-fade mt-14 border-t border-line-soft pt-5"
-          style={{ animationDelay: "300ms" }}
-        >
-          <h2 className="sr-only">Affiliations</h2>
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2">
-            {affiliations.map((name) => (
-              <li key={name} className="label text-ink-muted">
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       {/* ---------------------------------------------- Signal panel */}

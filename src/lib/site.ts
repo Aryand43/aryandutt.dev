@@ -35,14 +35,6 @@ export const navItems = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-/** Affiliations shown in the hero credibility strip. All are supported by the record. */
-export const affiliations = [
-  "NTU",
-  "MIT Julia Lab",
-  "InterSystems",
-  "YC F24",
-  "Citadel Securities Discover",
-] as const;
 
 /** The signal panel. Factual, not decorative. */
 export const signals = [
