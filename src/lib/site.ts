@@ -23,7 +23,7 @@ export const siteConfig = {
     path: "/aryan-dutt-resume.pdf",
   },
   /** Drives the "last updated" stamp in the status bar. */
-  lastUpdated: "2026-09-06",
+  lastUpdated: "2026-09-10",
 } as const;
 
 export const navItems = [
