@@ -519,6 +519,15 @@ export default function GlobeScene({
 
   return (
     <Canvas
+      /*
+        Paired with the `globe-canvas canvas` rule in globals.css, which hands
+        vertical page scroll back to the browser. OrbitControls writes
+        `touch-action: none` onto the canvas when it connects: right for a
+        full-screen viewer, wrong for a square hero element that spans the whole
+        width of a phone, where a swipe starting on the globe would stop the
+        page scrolling at all.
+      */
+      className="globe-canvas"
       onPointerEnter={() => {
         paused.current = true;
       }}

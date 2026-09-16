@@ -262,3 +262,14 @@
 [data-rehype-pretty-code-title] + pre {
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
+
+/*
+ * OrbitControls sets `touch-action: none` inline on its canvas, which would
+ * swallow vertical page scroll on a phone, where the globe is a full-width
+ * square. `!important` is what it takes to outrank a third-party inline style.
+ * `pan-y` keeps vertical gestures with the browser and leaves horizontal drags
+ * — the axis the globe spins on — to the controls.
+ */
+.globe-canvas canvas {
+  touch-action: pan-y !important;
+}

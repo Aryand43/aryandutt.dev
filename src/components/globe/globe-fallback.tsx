@@ -13,10 +13,11 @@ const ROT_Y = ROTATION.y;
 const ROT_X = ROTATION.x;
 
 /**
- * Static, dependency-free projection of the same data. Rendered on mobile, on
- * low-power devices, and wherever WebGL is unavailable. It is a real
- * visualisation rather than a placeholder image, so the fallback still carries
- * the information.
+ * Static, dependency-free projection of the same data. Shown while the WebGL
+ * scene's chunk is still loading, and in its place wherever WebGL is
+ * unavailable or blocked — not on phones, which run the real scene. It is a
+ * real visualisation rather than a placeholder image, so the fallback still
+ * carries the information.
  */
 /**
  * Fixed precision on every emitted number.

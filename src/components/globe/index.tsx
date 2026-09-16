@@ -18,26 +18,49 @@ const GlobeScene = dynamic(() => import("./globe-scene"), {
 
 type Capability = "pending" | "full" | "static";
 
-function detectCapability(): Capability {
-  if (typeof window === "undefined") return "pending";
+/**
+ * Cached because the probe can run several times per session (on resize and on
+ * visibility change) and each call would otherwise spin up another WebGL
+ * context. Mobile GPUs allow only a handful of live contexts, and the scene
+ * itself needs one of them; the answer cannot change within a document anyway.
+ */
+let webglSupported: boolean | null = null;
 
-  // Small viewports and low-core devices get the static projection: the 3D
-  // scene is the first thing worth dropping on a phone.
-  const small = window.matchMedia("(max-width: 900px)").matches;
-  const lowCore =
-    typeof navigator.hardwareConcurrency === "number" &&
-    navigator.hardwareConcurrency <= 4;
-
-  if (small || lowCore) return "static";
+function supportsWebGL(): boolean {
+  if (webglSupported !== null) return webglSupported;
 
   try {
     const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-    return gl ? "full" : "static";
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+
+    if (gl) {
+      // Hand the probe's context straight back rather than waiting for GC.
+      (
+        gl.getExtension("WEBGL_lose_context") as WEBGL_lose_context | null
+      )?.loseContext();
+    }
+
+    webglSupported = Boolean(gl);
   } catch {
-    return "static";
+    webglSupported = false;
   }
+
+  return webglSupported;
+}
+
+/**
+ * The only question asked is whether WebGL exists.
+ *
+ * Viewport width and core count used to gate this too, which meant every phone
+ * — including current hardware that renders the scene comfortably — got the
+ * flat SVG. Screen size is not a proxy for GPU capability, and the globe is the
+ * hero: dropping it on the devices most visitors arrive on gave the worst
+ * result to the largest audience. The static projection now serves its actual
+ * purpose, which is WebGL being unavailable or blocked.
+ */
+function detectCapability(): Capability {
+  if (typeof window === "undefined") return "pending";
+  return supportsWebGL() ? "full" : "static";
 }
 
 export function Globe() {
