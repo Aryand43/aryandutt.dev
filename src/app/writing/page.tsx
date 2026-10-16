@@ -8,13 +8,13 @@ import { formatDate } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Research notes on scientific machine learning, LLM safety evaluation, anomaly detection, and quantitative systems.",
+    "Research notes on scientific machine learning, probabilistic risk modelling, anomaly detection, and quantitative systems.",
   alternates: { canonical: "/writing" },
 };
 
 const TOPICS = [
   "Scientific machine learning",
-  "LLM safety evaluation",
+  "Probabilistic risk modelling",
   "Anomaly detection",
   "Quantitative systems",
 ];

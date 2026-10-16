@@ -19,22 +19,81 @@ export type Experience = {
 /** Reverse chronological. */
 export const experience: Experience[] = [
   {
+    slug: "tiktok",
+    company: "TikTok",
+    role: "Incoming Software Engineer Intern",
+    period: "Jan – May 2027",
+    location: "Singapore",
+    engagement: "Internship, on-site",
+    kind: "engineering",
+    summary:
+      "Incoming Software Engineer Intern on the Global Live Transaction team, working on distributed payment infrastructure.",
+    impact:
+      "Joining the Global Live Transaction team as a Software Engineer Intern, on the distributed payment infrastructure that team owns.",
+    highlights: [
+      "Incoming Software Engineer Intern on the Global Live Transaction team.",
+      "Distributed payment infrastructure. Starting January 2027.",
+    ],
+    tags: ["Distributed Systems", "Payments", "Infrastructure"],
+    featured: true,
+  },
+  {
+    slug: "akro",
+    company: "Akro",
+    role: "Member of Technical Staff",
+    period: "Oct 2026 – Present",
+    location: "Singapore",
+    engagement: "Internship, hybrid",
+    kind: "engineering",
+    summary: "Probabilistic risk models for critical infrastructure.",
+    impact:
+      "Building probabilistic risk models for critical infrastructure, where the useful output is a calibrated distribution rather than a single number.",
+    highlights: [
+      "Building probabilistic risk models for critical infrastructure.",
+    ],
+    tags: [
+      "Probabilistic Modelling",
+      "Risk",
+      "Critical Infrastructure",
+      "Spec-Driven Development",
+    ],
+    featured: true,
+  },
+  {
+    slug: "smart",
+    company: "Singapore-MIT Alliance for Research and Technology",
+    role: "Visiting Student",
+    period: "Oct 2026 – Present",
+    location: "Singapore",
+    engagement: "Part-time, hybrid",
+    kind: "research",
+    summary:
+      "Selected for a research appointment under Prof. Rajeev J. Ram of MIT EECS and the Research Laboratory of Electronics.",
+    impact:
+      "Selected for a visiting research appointment at SMART, under Prof. Rajeev J. Ram of MIT EECS and the Research Laboratory of Electronics.",
+    highlights: [
+      "Research appointment under Prof. Rajeev J. Ram, MIT EECS and the Research Laboratory of Electronics.",
+    ],
+    tags: ["Research", "SMART", "MIT RLE", "Spec-Driven Development"],
+    featured: true,
+  },
+  {
     slug: "ntu-ura",
     company: "Nanyang Technological University",
     role: "Undergraduate Research Assistant",
-    period: "Jul – Aug 2026",
+    period: "Jul – Sep 2026",
     location: "Singapore",
     engagement: "Part-time, on-site",
     kind: "research",
     summary:
-      "Recalled to SC3DP as an Undergraduate Research Assistant with Prof. Paulo Bartolo.",
+      "Awarded a competitive undergraduate bursary to return to SC3DP for two research projects.",
     impact:
-      "Returned to SC3DP to extend the additive manufacturing research, building the analysis tooling that shortened the loop between a print run and a usable result.",
+      "Returned to SC3DP on a competitive undergraduate bursary, developing AI-driven XRF models for mineralogical and elemental analysis with Malvern Panalytical.",
     highlights: [
-      "Continued SC3DP research on additive manufacturing process data.",
-      "Built analysis tooling to shorten the loop between print run and result.",
+      "Awarded a competitive undergraduate bursary to return to SC3DP for two research projects.",
+      "Developed AI-driven XRF models for mineralogical and elemental analysis with Malvern Panalytical.",
     ],
-    tags: ["Research", "SC3DP", "Additive Manufacturing", "Python"],
+    tags: ["Research", "SC3DP", "XRF", "Harness Engineering", "Python"],
   },
   {
     slug: "intersystems",
@@ -44,33 +103,14 @@ export const experience: Experience[] = [
     location: "Singapore",
     engagement: "Full-time, on-site",
     kind: "engineering",
-    summary: "Low latency data platforms and real time database internals.",
+    summary: "Infrastructure automation for the InterSystems IRIS data platform.",
     impact:
-      "Engineered low-latency platform work behind real-time database workloads, building across the ObjectScript stack with CMake and Ansible so environments stayed reproducible.",
+      "Built an Ansible-based automation framework for InterSystems IRIS that provisions databases, namespaces, web applications, and security settings across environments.",
     highlights: [
-      "Contributed to low latency platform work backing real time database workloads.",
-      "Worked across the ObjectScript stack with CMake builds and Ansible managed environments.",
+      "Built an Ansible-based automation framework for InterSystems IRIS.",
+      "Automated provisioning of databases, namespaces, web applications, and security settings across environments.",
     ],
-    tags: ["ObjectScript", "CMake", "Ansible", "Databases"],
-    featured: true,
-  },
-  {
-    slug: "ntu-ccds",
-    company: "NTU CCDS",
-    role: "Research Intern",
-    period: "Aug 2025 – May 2026",
-    location: "Singapore",
-    engagement: "Part-time, on-site",
-    kind: "research",
-    summary:
-      "LLM safety alignment research with Prof. Anupam Chattopadhyay at the College of Computing and Data Science.",
-    impact:
-      "Co-authored a paper on LLM safety alignment, building the evaluation harness that grouped failures into prompt families so the results said something the headline refusal rate could not.",
-    highlights: [
-      "Co-authored a paper on LLM safety alignment.",
-      "Ran evaluation harnesses over alignment interventions and analysed failure modes across prompt families.",
-    ],
-    tags: ["LLM Safety", "Alignment", "Evaluation", "PyTorch"],
+    tags: ["ObjectScript", "Ansible", "IRIS", "Infrastructure Automation"],
     featured: true,
   },
   {
@@ -78,53 +118,55 @@ export const experience: Experience[] = [
     company: "MIT Julia Lab",
     role: "Research Intern",
     period: "Jul 2025 – Mar 2026",
-    location: "Remote and Cambridge, MA",
+    location: "Cambridge, MA",
     engagement: "Part-time, remote",
     kind: "research",
-    summary: "Scientific machine learning research under PI Dr. Chris Rackauckas.",
+    summary:
+      "Research intern at the MIT Julia Lab under PI Dr. Chris Rackauckas.",
     impact:
-      "Researched scientific machine learning in the Julia Lab under Dr. Chris Rackauckas, working where numerical solvers and learned models have to agree with each other.",
+      "Worked on NeuralLyapunov.jl in the MIT Julia Lab under Dr. Chris Rackauckas, in the part of scientific machine learning where numerical solvers and learned models have to agree with each other.",
     highlights: [
       "Research intern in the Julia Lab under PI Dr. Chris Rackauckas.",
-      "Worked in the scientific machine learning ecosystem around differential equation solvers and Julia numerics.",
+      "Worked on NeuralLyapunov.jl.",
     ],
-    tags: ["Julia", "SciML", "Differential Equations", "Numerics"],
+    tags: ["Julia", "SciML", "NeuralLyapunov.jl", "Numerics"],
     featured: true,
   },
   {
     slug: "ntu-sc3dp",
-    company: "NTU SC3DP",
+    company: "Nanyang Technological University",
     role: "Research Intern",
     period: "Jan – Jul 2025",
     location: "Singapore",
     engagement: "Part-time, hybrid",
     kind: "research",
-    summary: "Singapore Centre for 3D Printing, under Prof. Paulo Bartolo.",
+    summary:
+      "Research intern at SC3DP with Prof. Paulo Bartolo, prior to starting my undergraduate studies.",
     impact:
-      "Supported additive manufacturing research by handling experimental data capture and analysis across print runs, turning raw process output into something the team could reason about.",
+      "First research position, at the Singapore Centre for 3D Printing under Prof. Paulo Bartolo, taken up before undergraduate studies began.",
     highlights: [
-      "Supported additive manufacturing research under Prof. Paulo Bartolo.",
-      "Handled experimental data capture and analysis across print runs.",
+      "Research intern at the Singapore Centre for 3D Printing (SC3DP) with Prof. Paulo Bartolo.",
+      "Joined prior to starting undergraduate studies.",
     ],
-    tags: ["Research", "SC3DP", "Data Analysis", "Python"],
+    tags: ["Research", "SC3DP", "Additive Manufacturing", "Python"],
   },
   {
-    slug: "seaqr-seaswarm",
-    company: "SEAQR and SeaSwarm",
+    slug: "seaqr",
+    company: "SEAQR",
     role: "Software Engineer",
     period: "Mar – May 2025",
     location: "Singapore",
     engagement: "Internship, remote",
     kind: "engineering",
     summary:
-      "SEAQR, now SeaSwarm, is a robotics startup founded by Harvard University researchers building autonomous marine sensing and monitoring systems.",
+      "SEAQR, since rebranded, is a robotics startup founded by Harvard University researchers building autonomous sensing and monitoring systems.",
     impact:
-      "Built the software path carrying data off autonomous marine sensing hardware into the analysis tooling that made it useful, at a robotics startup founded by Harvard researchers.",
+      "Software engineering at a robotics startup founded by Harvard University researchers, on autonomous sensing and monitoring systems.",
     highlights: [
-      "Built software for autonomous marine sensing.",
-      "Worked on the data path between fleet hardware and the analysis tooling consuming it.",
+      "Built software for autonomous sensing and monitoring systems.",
+      "Recommendation letter from Dr. Richard Cloete, CEO of SEAQR Robotics and computer scientist at Harvard University.",
     ],
-    tags: ["Robotics", "Autonomy", "Marine Sensing", "Python"],
+    tags: ["Robotics", "Autonomy", "Sensing", "Python"],
   },
   {
     slug: "tagit",
@@ -138,7 +180,7 @@ export const experience: Experience[] = [
     impact:
       "Architected a modular transaction anomaly detection system for digital banking, modelling outliers with per-user Isolation Forests and shipping the dashboard that let analysts act on what it flagged.",
     highlights: [
-      "Architected a modular transaction anomaly detection system for digital banking, modelling outliers with per-user Isolation Forests and shipping the dashboard that let analysts act on what it flagged.",
+      "Architected a modular transaction anomaly detection system for digital banking workloads.",
       "Implemented per user Isolation Forest modelling and percentile based spike detection.",
       "Engineered rolling 7 day and 30 day behavioural features, merchant spend ratios, and temporal risk signals.",
       "Built a production ready Streamlit monitoring dashboard with exportable analytics and audit summaries.",
@@ -163,12 +205,12 @@ export const experience: Experience[] = [
       "Developed Integrated Management System infrastructure for scalable inventory optimisation.",
       "Delivered production grade systems architecture for industrial bioprocess monitoring.",
     ],
-    tags: ["IoT", "Arduino Cloud", "Telemetry", "Dashboards"],
+    tags: ["IoT", "Arduino Cloud", "Telemetry", "C++"],
   },
   {
     slug: "general-learning",
     company: "General Learning (YC F24)",
-    role: "Intern",
+    role: "Software Engineer Intern",
     period: "Aug – Oct 2024",
     location: "London, UK",
     engagement: "Part-time, remote",
@@ -193,7 +235,7 @@ export const experience: Experience[] = [
     engagement: "Full-time, on-site",
     kind: "service",
     summary:
-      "Two years of National Service in ProCom, on critical infrastructure protection.",
+      "Two years of National Service under the Protective Security Command, on critical infrastructure protection.",
     impact:
       "Served two years under the Protective Security Command on critical infrastructure protection, in an environment where operational discipline was the whole job.",
     highlights: [
@@ -201,6 +243,24 @@ export const experience: Experience[] = [
       "Supported high readiness security and critical infrastructure protection.",
     ],
     tags: ["National Service", "Critical Infrastructure", "Operations"],
+  },
+  {
+    slug: "stealth-startup",
+    company: "Stealth Startup",
+    role: "Technology Intern",
+    period: "Jun – Oct 2022",
+    location: "Singapore",
+    engagement: "Full-time, remote",
+    kind: "engineering",
+    summary:
+      "Technical consulting and software development support across several early stage startups.",
+    impact:
+      "Provided technical consulting and software development support to multiple early stage startups, building prototypes and internal tools alongside founders.",
+    highlights: [
+      "Provided technical consulting and software development support to multiple early stage startups.",
+      "Built prototypes and internal tools in collaboration with founders.",
+    ],
+    tags: ["Prototyping", "Internal Tools", "Consulting"],
   },
 ];
 

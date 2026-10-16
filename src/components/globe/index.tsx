@@ -100,7 +100,10 @@ export function Globe() {
           <p className="label mt-0.5">{active.region}</p>
           <ul className="mt-2 space-y-1">
             {active.roles.map((role) => (
-              <li key={role.org} className="flex gap-2 text-xs text-ink-muted">
+              <li
+                key={`${role.org}-${role.mode}`}
+                className="flex gap-2 text-xs text-ink-muted"
+              >
                 <span className="truncate">{role.org}</span>
                 <span className="ml-auto shrink-0 text-ink-faint">
                   {role.mode}

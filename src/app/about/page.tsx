@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Aryan Dutt, Data Science and AI undergraduate at NTU Singapore, with research at the MIT Julia Lab and NTU CCDS.",
+    "Aryan Dutt, Data Science and AI undergraduate at NTU Singapore, with research at the MIT Julia Lab, SMART, and NTU SC3DP.",
 };
 
 export default function AboutPage() {
@@ -34,17 +34,22 @@ export default function AboutPage() {
             scientific computing under real constraints.
           </p>
           <p>
-            At the MIT Julia Lab I worked with Dr. Chris Rackauckas on scientific
-            machine learning, the part of the field where numerical solvers and
-            learned models have to agree with each other. At NTU CCDS I moved up
-            the stack to LLM safety alignment, co-authoring a paper with Prof.
-            Anupam Chattopadhyay on how alignment holds up under pressure.
+            At the MIT Julia Lab I worked with Dr. Chris Rackauckas on
+            NeuralLyapunov.jl and scientific machine learning, the part of the
+            field where numerical solvers and learned models have to agree with
+            each other. I am now a visiting student at SMART under Prof. Rajeev
+            J. Ram of MIT EECS and the Research Laboratory of Electronics, and a
+            research assistant at NTU SC3DP, where I built AI-driven XRF models
+            for mineralogical and elemental analysis with Malvern Panalytical.
           </p>
           <p>
             Alongside the research I have shipped production software: anomaly
             detection over banking transactions at Tagit, bioreactor telemetry at
             BioMetallica, curriculum data pipelines at a YC F24 startup in London,
-            and low latency data platform work at InterSystems.
+            and an Ansible-based provisioning framework for InterSystems IRIS. I
+            am building probabilistic risk models for critical infrastructure at
+            Akro, and join TikTok in January 2027 as a software engineer intern
+            on the Global Live Transaction team.
           </p>
           <p>
             Before university I served two years of National Service with

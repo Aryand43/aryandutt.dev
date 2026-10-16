@@ -6,8 +6,7 @@ export const skillGroups = [
     items: [
       "PyTorch",
       "scikit-learn",
-      "LLM Evaluation",
-      "Safety Alignment",
+      "Probabilistic Modelling",
       "Anomaly Detection",
       "Scientific ML",
     ],

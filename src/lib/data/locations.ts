@@ -27,14 +27,17 @@ export const locations: GlobeLocation[] = [
     coordinates: [103.8, 1.35],
     home: true,
     roles: [
-      { org: "NTU", mode: "On-site" },
+      { org: "TikTok", mode: "Incoming" },
+      { org: "Akro", mode: "Hybrid" },
+      { org: "SMART", mode: "Hybrid" },
+      { org: "NTU SC3DP", mode: "On-site" },
       { org: "InterSystems", mode: "On-site" },
-      { org: "NTU CCDS", mode: "On-site" },
       { org: "NTU SC3DP", mode: "Hybrid" },
-      { org: "SEAQR / SeaSwarm", mode: "On-site" },
+      { org: "SEAQR", mode: "Remote" },
       { org: "Tagit", mode: "On-site" },
       { org: "BioMetallica", mode: "On-site" },
       { org: "Ministry of Home Affairs", mode: "On-site" },
+      { org: "Stealth Startup", mode: "Remote" },
     ],
   },
   {
@@ -42,7 +45,7 @@ export const locations: GlobeLocation[] = [
     name: "Cambridge, MA",
     region: "United States",
     coordinates: [-71.1, 42.37],
-    roles: [{ org: "MIT Julia Lab", mode: "Remote and on-site" }],
+    roles: [{ org: "MIT Julia Lab", mode: "Remote" }],
   },
   {
     id: "london",
@@ -60,9 +63,9 @@ export type Connection = {
   from: LocationId;
   to: LocationId;
   /**
-   * `solid` for on-site and hybrid work, `dashed` for remote, and `mixed` for
-   * the MIT role, which was both. `mixed` renders a solid arc overlaid with a
-   * dashed one so the duality is legible rather than averaged away.
+   * `solid` for on-site and hybrid work, `dashed` for remote. `mixed` renders
+   * a solid arc overlaid with a dashed one, for a role that was both; nothing
+   * currently uses it.
    */
   style: ConnectionStyle;
   label: string;
@@ -73,8 +76,8 @@ export const connections: Connection[] = [
     id: "sg-cambridge",
     from: "singapore",
     to: "cambridge",
-    style: "mixed",
-    label: "MIT Julia Lab, remote and on-site",
+    style: "dashed",
+    label: "MIT Julia Lab, remote",
   },
   {
     id: "sg-london",

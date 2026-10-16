@@ -28,10 +28,10 @@ export function JsonLd() {
       name: role.company,
     })),
     knowsAbout: [
-      "Low-latency systems",
+      "Distributed systems",
       "Quantitative finance",
       "Scientific machine learning",
-      "LLM safety evaluation",
+      "Probabilistic risk modelling",
       "Data infrastructure",
     ],
     sameAs: [siteConfig.links.linkedin],

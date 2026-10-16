@@ -63,7 +63,7 @@ export default function OpengraphImage() {
             edge of research and performance.
           </div>
           <div style={{ display: "flex", marginTop: 32, fontSize: 26, color: MUTED }}>
-            {`${siteConfig.role} · Low-latency systems, scientific ML, LLM safety`}
+            {`${siteConfig.role} · Distributed systems, scientific ML, quantitative research`}
           </div>
         </div>
 
@@ -78,9 +78,10 @@ export default function OpengraphImage() {
             color: FAINT,
           }}
         >
+          <span>TIKTOK</span>
+          <span>SMART</span>
           <span>MIT JULIA LAB</span>
           <span>INTERSYSTEMS</span>
-          <span>NTU CCDS</span>
           <span style={{ marginLeft: "auto", color: MUTED }}>
             {siteConfig.url.replace("https://", "")}
           </span>

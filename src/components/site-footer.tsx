@@ -9,8 +9,8 @@ export function SiteFooter() {
         <div>
           <p className="font-mono text-sm text-ink">{siteConfig.name}</p>
           <p className="mt-2 max-w-xs text-pretty text-sm leading-relaxed text-ink-faint">
-            {siteConfig.role}. Low-latency systems, scientific machine learning,
-            and LLM evaluation.
+            {siteConfig.role}. Distributed systems, scientific machine
+            learning, and probabilistic risk modelling.
           </p>
           <p className="label mt-4">{siteConfig.coordinates}</p>
         </div>

@@ -14,12 +14,12 @@ import { siteConfig } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 
 const PREVIEW_ROLES = [
-  "mit-julia-lab",
+  "tiktok",
+  "akro",
+  "smart",
   "intersystems",
-  "ntu-ccds",
+  "mit-julia-lab",
   "tagit",
-  "general-learning",
-  "mha-singapore",
 ];
 
 export default function HomePage() {
@@ -196,8 +196,8 @@ export default function HomePage() {
           <div className="mt-2 border-b border-line-soft py-12">
             <p className="max-w-xl text-pretty leading-relaxed text-ink-muted">
               Research notes are in progress. Writing will cover scientific
-              machine learning, LLM safety evaluation, anomaly detection, and
-              quantitative systems.
+              machine learning, probabilistic risk modelling, anomaly detection,
+              and quantitative systems.
             </p>
             <p className="label mt-4">Nothing published yet</p>
           </div>

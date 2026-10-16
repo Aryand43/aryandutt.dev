@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research profile: scientific machine learning at the MIT Julia Lab, LLM safety alignment at NTU CCDS, and additive manufacturing research at NTU SC3DP.",
+    "Research profile: a visiting appointment at SMART under Prof. Rajeev J. Ram, scientific machine learning at the MIT Julia Lab, and additive manufacturing research at NTU SC3DP.",
   alternates: { canonical: "/research" },
 };
 
@@ -20,14 +20,14 @@ const INTERESTS = [
       "Numerical solvers and learned models in the same system, where the analysis tradition sets the standard for what counts as correct.",
   },
   {
-    area: "LLM safety and evaluation",
+    area: "Applied ML for materials and manufacturing",
     detail:
-      "Evaluation design for failures that are fluent rather than loud, grouped by prompt family instead of collapsed into a single refusal rate.",
+      "Learned models over instrument data, where the measurement physics constrains what the model is allowed to claim.",
   },
   {
-    area: "Low-latency systems",
+    area: "Probabilistic risk modelling",
     detail:
-      "Treating tail latency as a distribution to be measured rather than an average to be reported.",
+      "Risk stated as a calibrated distribution rather than a single number, so the uncertainty survives into the decision.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function ResearchPage() {
       <PageIntro
         index="03"
         title="Research"
-        description="Four research positions across scientific machine learning, LLM safety alignment, and additive manufacturing."
+        description="Four research appointments across scientific machine learning, additive manufacturing, and the MIT Research Laboratory of Electronics."
       />
 
       <section className="reveal pt-14">
@@ -84,18 +84,6 @@ export default function ResearchPage() {
       </section>
 
       <section className="reveal pt-16">
-        <h2 className="label border-b border-line-soft pb-4">Publications</h2>
-        <div className="py-10">
-          <p className="max-w-2xl text-pretty leading-relaxed text-ink-muted">
-            A paper on LLM safety alignment was produced with Prof. Anupam
-            Chattopadhyay at NTU CCDS between August 2025 and May 2026. Title,
-            venue, and a link will be listed here once they are confirmed.
-          </p>
-          <p className="label mt-5">Citation pending confirmation</p>
-        </div>
-      </section>
-
-      <section className="reveal pt-8">
         <h2 className="label border-b border-line-soft pb-4">
           Research-adjacent projects
         </h2>
