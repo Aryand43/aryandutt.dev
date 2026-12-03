@@ -16,9 +16,9 @@ import { formatDate } from "@/lib/utils";
 const PREVIEW_ROLES = [
   "tiktok",
   "akro",
-  "smart",
   "intersystems",
   "mit-julia-lab",
+  "ntu-sc3dp-ura",
   "tagit",
 ];
 

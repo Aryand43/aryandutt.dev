@@ -1,13 +1,13 @@
 export const siteConfig = {
   name: "Aryan Dutt",
-  role: "Data Science & AI @ NTU",
+  role: "CS @ NTU",
   location: "Singapore",
   /** Rough coordinates, used as editorial metadata only. */
   coordinates: "1.3483° N, 103.6831° E",
   summary:
-    "Data Science & AI undergraduate at NTU Singapore, working across distributed infrastructure, scientific machine learning, probabilistic risk modelling, and quantitative systems.",
+    "Computer science undergraduate at NTU Singapore, working across distributed infrastructure, scientific machine learning, probabilistic risk modelling, and quantitative systems.",
   description:
-    "Aryan Dutt is a Data Science and AI undergraduate at NTU Singapore working across distributed infrastructure, scientific machine learning, probabilistic risk modelling, and quantitative systems.",
+    "Aryan Dutt is a computer science undergraduate at NTU Singapore working across distributed infrastructure, scientific machine learning, probabilistic risk modelling, and quantitative systems.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aryandutt.dev",
   locale: "en_SG",
   email: "aryan.dutt.dev@gmail.com",
@@ -23,7 +23,7 @@ export const siteConfig = {
     path: "/aryan-dutt-resume.pdf",
   },
   /** Drives the "last updated" stamp in the status bar. */
-  lastUpdated: "2026-10-17",
+  lastUpdated: "2026-12-03",
 } as const;
 
 export const navItems = [

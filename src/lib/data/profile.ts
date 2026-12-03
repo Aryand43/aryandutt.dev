@@ -1,27 +1,37 @@
-export const topSkills = ["CMake", "Ansible", "ObjectScript"] as const;
+export const topSkills = ["Python", "C++", "SQL"] as const;
 
 export const skillGroups = [
   {
-    title: "Machine Learning",
+    title: "Languages, proficient",
+    items: ["Python", "C++", "SQL", "Bash"],
+  },
+  {
+    title: "Languages, familiar",
+    items: ["Julia", "TypeScript and JavaScript", "Java", "ObjectScript"],
+  },
+  {
+    title: "Machine learning and data",
     items: [
-      "PyTorch",
+      "NumPy",
+      "Pandas",
       "scikit-learn",
-      "Probabilistic Modelling",
-      "Anomaly Detection",
-      "Scientific ML",
+      "OpenCV",
+      "ClickHouse",
+      "PostgreSQL",
     ],
   },
   {
-    title: "Languages and Runtimes",
-    items: ["Python", "C++", "Julia", "ObjectScript", "TypeScript", "Node.js", "SQL"],
-  },
-  {
-    title: "Systems and Infrastructure",
-    items: ["CMake", "Ansible", "Real Time Databases", "Linux", "Git", "Docker"],
-  },
-  {
-    title: "Data and Interfaces",
-    items: ["Pandas", "NumPy", "Streamlit", "Next.js", "Arduino Cloud", "REST APIs"],
+    title: "Frameworks and tools",
+    items: [
+      "Django",
+      "FastAPI",
+      "React",
+      "Streamlit",
+      "Ansible",
+      "HAProxy",
+      "Docker",
+      "Git",
+    ],
   },
 ] as const;
 
@@ -169,16 +179,25 @@ export type Organization = {
   name: string;
   role: string;
   period: string;
-  association: string;
+  /** Omitted where the organisation is not attached to a parent institution. */
+  association?: string;
+  /** One line of context, where the role needs it. */
+  detail?: string;
 };
 
 /** Student organisations and leadership roles within NTU. */
 export const organizations: Organization[] = [
   {
     name: "Nanyang FinTech Catalyst",
-    role: "FinTech Research Head",
+    role: "FinTech Research Head and Quant Finance Associate",
     period: "Aug 2026 – Present",
     association: "Nanyang Technological University Singapore",
+  },
+  {
+    name: "Singapore-MIT Alliance for Research and Technology",
+    role: "Visiting Student",
+    period: "Oct 2026 – Nov 2026",
+    detail: "Selected to conduct research under Prof. Rajeev Ram, MIT EECS.",
   },
   {
     name: "IEEE NTU",

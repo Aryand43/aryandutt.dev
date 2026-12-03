@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Aryan Dutt, Data Science and AI undergraduate at NTU Singapore, with research at the MIT Julia Lab, SMART, and NTU SC3DP.",
+    "Aryan Dutt, computer science undergraduate at NTU Singapore, with research at the MIT Julia Lab and NTU SC3DP.",
 };
 
 export default function AboutPage() {
@@ -29,27 +29,30 @@ export default function AboutPage() {
       <Reveal>
         <section className="mt-12 max-w-xl space-y-5 text-pretty leading-[1.75] text-ink-muted">
           <p>
-            I am reading Data Science and Artificial Intelligence at NTU
-            Singapore with a minor in Mathematics. The through line in my work is
-            scientific computing under real constraints.
+            I am reading Computing at NTU Singapore, on the Data Science and
+            Artificial Intelligence programme, with a minor in Mathematics. The
+            through line in my work is scientific computing under real
+            constraints.
           </p>
           <p>
             At the MIT Julia Lab I worked with Dr. Chris Rackauckas on
             NeuralLyapunov.jl and scientific machine learning, the part of the
             field where numerical solvers and learned models have to agree with
-            each other. I am now a visiting student at SMART under Prof. Rajeev
-            J. Ram of MIT EECS and the Research Laboratory of Electronics, and a
-            research assistant at NTU SC3DP, where I built AI-driven XRF models
-            for mineralogical and elemental analysis with Malvern Panalytical.
+            each other. At NTU SC3DP I returned on a research bursary to work
+            on melt-pool monitoring in metal 3D printing, and on AI-driven XRF
+            models for mineralogical and elemental analysis with Malvern
+            Panalytical.
           </p>
           <p>
             Alongside the research I have shipped production software: anomaly
-            detection over banking transactions at Tagit, bioreactor telemetry at
-            BioMetallica, curriculum data pipelines at a YC F24 startup in London,
-            and an Ansible-based provisioning framework for InterSystems IRIS. I
-            am building probabilistic risk models for critical infrastructure at
-            Akro, and join TikTok in January 2027 as a software engineer intern
-            on the Global Live Transaction team.
+            detection over banking transactions at Tagit, a real-time sensor
+            dashboard at SEAQR Robotics, bioreactor telemetry at BioMetallica,
+            curriculum data pipelines at a YC F24 startup in London, and an
+            Ansible framework for high-availability InterSystems IRIS
+            deployments. At Akro I build machine learning features from AIS
+            ship-position data for a maritime vessel risk model, and I join
+            TikTok in January 2027 as a software engineer intern on the Global
+            Live Transaction team.
           </p>
           <p>
             Before university I served two years of National Service with
@@ -138,7 +141,16 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <p className="mt-1 text-sm text-ink-muted">{org.role}</p>
-                <p className="mt-0.5 text-sm text-ink-faint">{org.association}</p>
+                {org.association ? (
+                  <p className="mt-0.5 text-sm text-ink-faint">
+                    {org.association}
+                  </p>
+                ) : null}
+                {org.detail ? (
+                  <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-ink-faint">
+                    {org.detail}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

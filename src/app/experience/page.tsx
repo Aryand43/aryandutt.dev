@@ -6,7 +6,7 @@ import { education, experience } from "@/lib/data/experience";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Complete record: research and engineering roles across TikTok, Akro, SMART, NTU, the MIT Julia Lab, InterSystems, YC-backed startups, and Singapore's Ministry of Home Affairs.",
+    "Complete record: research and engineering roles across TikTok, Akro, NTU, the MIT Julia Lab, InterSystems, YC-backed startups, and Singapore's Ministry of Home Affairs.",
   alternates: { canonical: "/experience" },
 };
 
@@ -22,7 +22,7 @@ export default function ExperiencePage() {
       <PageIntro
         index="02"
         title="Experience"
-        description="Thirteen roles across research labs, startups, and enterprise data platforms, in reverse chronological order."
+        description="Twelve roles across research labs, startups, and enterprise data platforms, in reverse chronological order."
       />
 
       <ol className="mt-10">

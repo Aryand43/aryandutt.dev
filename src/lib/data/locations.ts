@@ -29,7 +29,6 @@ export const locations: GlobeLocation[] = [
     roles: [
       { org: "TikTok", mode: "Incoming" },
       { org: "Akro", mode: "Hybrid" },
-      { org: "SMART", mode: "Hybrid" },
       { org: "NTU SC3DP", mode: "On-site" },
       { org: "InterSystems", mode: "On-site" },
       { org: "NTU SC3DP", mode: "Hybrid" },

@@ -33,13 +33,32 @@ export const projects: Project[] = [
     problem:
       "Order book simulators typically model matching logic but ignore the timing behaviour that determines real execution quality. Without instrumentation, latency and order expiration stay invisible until they cost money.",
     approach: [
-      "Engineered a C++17 limit order book simulator modelling real-world trading latency and order expiration.",
+      "Developed a C++17 limit order book simulator with price-time matching, order expiration and configurable execution delays.",
       "Instrumented the execution path to record per-order timing across the matching lifecycle.",
-      "Emitted execution metrics, including P99 and P99.9 latency and slippage, plus cancel logs, to CSV for post-trade analysis.",
+      "Enabled latency-aware strategy evaluation by instrumenting P99 and P99.9 execution latency, slippage and cancellations, exported as structured CSV logs.",
     ],
     outcome:
       "Produces a post-trade dataset that makes tail latency and slippage directly measurable rather than inferred.",
     stack: ["C++17", "CMake", "Market Microstructure", "Latency Analysis"],
+    featured: true,
+  },
+  {
+    slug: "systematic-trading-research-platform",
+    title: "Systematic Trading Research Platform",
+    thesis:
+      "A research harness for systematic strategies, built so a signal has to survive data it was never fitted on.",
+    period: "Jun 2026 – Present",
+    category: "Quant",
+    problem:
+      "Most strategy research scores a hypothesis on the same data that shaped it, so in-sample Sharpe keeps rewarding signals that will not survive contact with the next year of prices. The cost of that is paid later, in live trading.",
+    approach: [
+      "Developed a research platform for systematic trading strategies on daily OHLCV data, with T+1 entries, take-profit and stop-loss exits, and transaction costs.",
+      "Split the data chronologically into train, validation and test, so no evaluation ever sees a future it was fitted on.",
+      "Ranked signal hypotheses on held-out test-set utility rather than in-sample Sharpe.",
+    ],
+    outcome:
+      "Reduces overfitting by making held-out utility the ranking criterion, so a signal that only works in sample does not survive the shortlist.",
+    stack: ["Python", "FastAPI", "TypeScript", "React"],
     featured: true,
   },
   {

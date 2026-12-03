@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research profile: a visiting appointment at SMART under Prof. Rajeev J. Ram, scientific machine learning at the MIT Julia Lab, and additive manufacturing research at NTU SC3DP.",
+    "Research profile: scientific machine learning at the MIT Julia Lab under Dr. Chris Rackauckas, and additive manufacturing research at NTU SC3DP.",
   alternates: { canonical: "/research" },
 };
 
@@ -42,7 +42,7 @@ export default function ResearchPage() {
       <PageIntro
         index="03"
         title="Research"
-        description="Four research appointments across scientific machine learning, additive manufacturing, and the MIT Research Laboratory of Electronics."
+        description="Three research positions across scientific machine learning and additive manufacturing."
       />
 
       <section className="reveal pt-14">

@@ -12,7 +12,7 @@ export function JsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: `mailto:${siteConfig.email}`,
-    jobTitle: "Data Science and AI Undergraduate",
+    jobTitle: "Computer Science Undergraduate",
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
