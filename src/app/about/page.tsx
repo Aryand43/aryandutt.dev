@@ -29,10 +29,9 @@ export default function AboutPage() {
       <Reveal>
         <section className="mt-12 max-w-xl space-y-5 text-pretty leading-[1.75] text-ink-muted">
           <p>
-            I am reading Computing at NTU Singapore, on the Data Science and
-            Artificial Intelligence programme, with a minor in Mathematics. The
-            through line in my work is scientific computing under real
-            constraints.
+            I&apos;m a computer science undergraduate at NTU Singapore, with a
+            minor in Mathematics. The through line in my work is scientific
+            computing under real constraints.
           </p>
           <p>
             At the MIT Julia Lab I worked with Dr. Chris Rackauckas on
