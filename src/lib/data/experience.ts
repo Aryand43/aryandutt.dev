@@ -251,8 +251,7 @@ export type Education = {
 export const education: Education[] = [
   {
     school: "Nanyang Technological University",
-    credential:
-      "Bachelor of Computing (Honours), Data Science and Artificial Intelligence",
+    credential: "Bachelor of Computing (Honours), Computer Science",
     detail:
       "Minor in Mathematics. Accelerated Bachelor's Programme. Current classification: Honours (Distinction).",
     coursework: [

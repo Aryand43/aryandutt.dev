@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   keywords: [
     "Aryan Dutt",
     "NTU Singapore",
-    "Data Science and AI",
+    "Computer Science",
     "Distributed systems",
     "Quantitative finance",
     "Scientific machine learning",

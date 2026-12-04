@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `Résumé and career summary for ${siteConfig.name}, Data Science and AI undergraduate at NTU Singapore.`,
+  description: `Résumé and career summary for ${siteConfig.name}, computer science undergraduate at NTU Singapore.`,
   alternates: { canonical: "/resume" },
 };
 
