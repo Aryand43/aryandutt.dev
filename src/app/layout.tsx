@@ -6,6 +6,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { Spotlight } from "@/components/spotlight";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
       <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
         <body className="min-h-dvh">
           <JsonLd />
+          <Spotlight />
 
           <a
             href="#main"

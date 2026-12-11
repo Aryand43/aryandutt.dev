@@ -1,10 +1,11 @@
 import { Link } from "next-view-transitions";
 
+import { NavLinks } from "@/components/nav-links";
 import { navItems, siteConfig } from "@/lib/site";
 
 /**
- * Server component with no client JS. The mobile menu is a native <details>,
- * so navigation works without hydration.
+ * Server component. The mobile menu is a native <details>, so navigation works
+ * without hydration; only the desktop links hydrate, to mark the current page.
  */
 export function SiteHeader() {
   return (
@@ -18,15 +19,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 sm:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-ink-muted transition-colors hover:text-ink"
-            >
-              {item.label}
-            </Link>
-          ))}
+          <NavLinks />
         </nav>
 
         <details className="group relative sm:hidden">

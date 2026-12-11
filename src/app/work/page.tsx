@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageIntro } from "@/components/page-intro";
 import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
 import { featuredProjects, otherProjects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
@@ -16,9 +17,18 @@ export default function WorkPage() {
     <div className="mx-auto max-w-5xl px-6 pb-16">
       <PageIntro title="Work" />
 
-      <section aria-label="Selected work" className="border-t border-line-soft">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+      <section
+        aria-label="Selected work"
+        className="group/list border-t border-line-soft"
+      >
+        {featuredProjects.map((project, index) => (
+          <div
+            key={project.slug}
+            className="animate-rise"
+            style={{ animationDelay: `${200 + index * 60}ms` }}
+          >
+            <ProjectCard project={project} />
+          </div>
         ))}
       </section>
 
@@ -30,9 +40,13 @@ export default function WorkPage() {
           >
             Earlier
           </h2>
-          {otherProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
+          <div className="group/list">
+            {otherProjects.map((project) => (
+              <Reveal key={project.slug}>
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
         </section>
       ) : null}
     </div>

@@ -13,13 +13,14 @@ export function PageIntro({
   return (
     <header className="pt-16 pb-10 sm:pt-20">
       {eyebrow ? <p className="label animate-fade mb-5">{eyebrow}</p> : null}
-      <h1 className="animate-rise max-w-3xl text-balance text-display font-medium">
-        {title}
+      {/* The padding keeps descenders inside the clipping mask. */}
+      <h1 className="max-w-3xl overflow-hidden pb-[0.14em] text-balance text-display font-medium">
+        <span className="animate-unmask block">{title}</span>
       </h1>
       {description ? (
         <p
-          className="animate-rise mt-5 max-w-2xl text-pretty text-lead text-ink-muted"
-          style={{ animationDelay: "60ms" }}
+          className="animate-rise mt-3 max-w-2xl text-pretty text-lead text-ink-muted"
+          style={{ animationDelay: "160ms" }}
         >
           {description}
         </p>

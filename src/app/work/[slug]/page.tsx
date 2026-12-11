@@ -12,7 +12,9 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -60,7 +62,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </Link>
       </div>
 
-      <article className="animate-rise">
+      <article>
         <header className="border-b border-line-soft pt-8 pb-10">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="label text-accent">{project.category}</p>
@@ -70,16 +72,16 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : null}
           </div>
 
-          <h1 className="mt-5 text-balance text-display font-medium">
+          {/* Shares its name with the list row, so the title glides here. */}
+          <h1
+            className="mt-5 text-balance text-display font-medium"
+            style={{ viewTransitionName: `project-${project.slug}` }}
+          >
             {project.title}
           </h1>
           <p className="mt-5 text-pretty text-lead text-ink-muted">
             {project.thesis}
           </p>
-
-          {project.contributors ? (
-            <p className="label mt-6">{project.contributors}</p>
-          ) : null}
 
           {links.length > 0 ? (
             <div className="mt-7 flex flex-wrap gap-3">

@@ -67,23 +67,23 @@ export const organizations: Organization[] = [
   {
     name: "Singapore-MIT Alliance for Research and Technology",
     role: "Visiting Student",
-    period: "Oct 2026 – Present",
+    period: "Oct 2026 to Present",
     detail: "Selected to conduct research under Prof. Rajeev Ram, MIT EECS.",
   },
   {
     name: "Nanyang FinTech Catalyst",
     role: "FinTech Research Head and Quant Finance Associate",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 to Present",
   },
   {
     name: "IEEE NTU",
     role: "Director of Technology",
-    period: "Aug 2025 – May 2026",
+    period: "Aug 2025 to May 2026",
   },
   {
     name: "Innovation Lab, NTU College of Computing and Data Science",
     role: "Mentor",
-    period: "Aug 2025 – May 2026",
+    period: "Aug 2025 to May 2026",
   },
 ];
 

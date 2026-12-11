@@ -8,7 +8,6 @@ export type Project = {
   period: string;
   category: ProjectCategory;
   association?: string;
-  contributors?: string;
   problem: string;
   approach: string[];
   /** Only outcomes supported by the record. Omitted where none is documented. */
@@ -28,7 +27,7 @@ export const projects: Project[] = [
     title: "Bitemporal Market Data Store",
     thesis:
       "A C++20 store that returns a company's financial figures as they were known on a given date, so backtests cannot see later revisions.",
-    period: "Dec 2026 – Present",
+    period: "Dec 2026 to Present",
     category: "Quant",
     problem:
       "Reported financial figures are revised after publication. A backtest that reads today's value for a past date is using information nobody had at the time, and that look-ahead bias inflates results.",
@@ -45,7 +44,7 @@ export const projects: Project[] = [
     title: "Maritime Risk Model AIS Feature Pipeline",
     thesis:
       "The feature pipeline behind a production risk model for real-time maritime awareness, built over billions of ship positions.",
-    period: "Oct 2026 – Nov 2026",
+    period: "Oct 2026 to Nov 2026",
     category: "ML",
     association: "Akro",
     problem:
@@ -63,7 +62,7 @@ export const projects: Project[] = [
     title: "Agentic Trading Research Platform",
     thesis:
       "An end-to-end algorithmic-trading research platform, from LLM-based strategy discovery to risk evaluation.",
-    period: "Jul 2026 – Sep 2026",
+    period: "Jul 2026 to Sep 2026",
     category: "Quant",
     problem:
       "Strategy research spans idea generation, backtesting, portfolio construction and risk evaluation. When those steps live in separate scripts, results are hard to reproduce and errors pass silently between stages.",
@@ -79,10 +78,9 @@ export const projects: Project[] = [
     title: "Infrastructure Automation with Ansible",
     thesis:
       "Turning a manually provisioned high-availability stack into repeatable infrastructure as code.",
-    period: "Jun 2026 – Jul 2026",
+    period: "Jun 2026 to Jul 2026",
     category: "Systems",
     association: "InterSystems",
-    contributors: "With Bryan and Aditya",
     problem:
       "Manual provisioning of a load-balanced stack with redundant databases is slow to reproduce and easy to drift. Recovery depends on whoever configured it last.",
     approach: [
@@ -97,10 +95,9 @@ export const projects: Project[] = [
     title: "Empirical Study of RoA Penalty Functions in NeuralLyapunov.jl",
     thesis:
       "A controlled study of how region-of-attraction penalties shape stability certificates learned by physics-informed networks.",
-    period: "Jan 2026 – Mar 2026",
+    period: "Jan 2026 to Mar 2026",
     category: "Research",
     association: "MIT Julia Lab",
-    contributors: "With Nicholas",
     problem:
       "Learned Lyapunov functions certify stability for nonlinear systems, but the penalty formulation used during training changes both optimisation stability and the region of attraction recovered. The trade-offs were not systematically characterised.",
     approach: [
@@ -124,7 +121,7 @@ export const projects: Project[] = [
     title: "Portfolio Optimization Engine",
     thesis:
       "A tested, modular Python engine for multi-asset risk metrics and Monte Carlo simulation.",
-    period: "Nov 2024 – Jan 2025",
+    period: "Nov 2024 to Jan 2025",
     category: "Quant",
     problem:
       "Portfolio analytics written in notebooks rarely survives reuse. The calculations are sound but untested, uncached, and impossible to drive from anything but the notebook itself.",
@@ -143,7 +140,7 @@ export const projects: Project[] = [
     title: "C++ Limit Order Book with Latency Instrumentation",
     thesis:
       "A C++17 matching engine instrumented for tail latency and slippage.",
-    period: "Sep 2026 – Present",
+    period: "Sep 2026 to Present",
     category: "Quant",
     problem:
       "Order book simulators typically model matching logic but ignore the timing behaviour that determines real execution quality. Without instrumentation, latency and order expiration stay invisible until they cost money.",
@@ -161,9 +158,8 @@ export const projects: Project[] = [
     title: "Federated Whisper Aggregation Pipeline",
     thesis:
       "Fine-tuning a production speech model across decentralised datasets without moving any data.",
-    period: "Aug 2025 – Dec 2025",
+    period: "Aug 2025 to Dec 2025",
     category: "ML",
-    contributors: "With Vincenzo and Manfred",
     problem:
       "Speech datasets are often too sensitive to centralise, which rules out conventional fine-tuning. Federated training removes the data-sharing requirement but introduces the question of which aggregation strategy actually preserves model quality.",
     approach: [
@@ -181,7 +177,7 @@ export const projects: Project[] = [
     title: "MoE Compression of LLM Weights",
     thesis:
       "Post-training compression of Mixture-of-Experts checkpoints, benchmarked for semantic drift as well as size.",
-    period: "Apr 2025 – Jun 2025",
+    period: "Apr 2025 to Jun 2025",
     category: "ML",
     problem:
       "Compression results are usually reported as a size reduction. That number says nothing about whether the compressed model still produces equivalent outputs, which is the property that actually matters at inference time.",

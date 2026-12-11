@@ -31,7 +31,7 @@ export const locations: GlobeLocation[] = [
       { org: "Akro", mode: "Hybrid" },
       { org: "NTU SC3DP", mode: "On-site" },
       { org: "InterSystems", mode: "On-site" },
-      { org: "NTU SC3DP", mode: "Hybrid" },
+      { org: "NTU SC3DP", mode: "Part-time" },
       { org: "SEAQR", mode: "Remote" },
       { org: "Tagit", mode: "On-site" },
       { org: "BioMetallica", mode: "On-site" },

@@ -141,36 +141,67 @@
   animation: fade 0.5s var(--ease-out-quint) both;
 }
 
-/*
- * Scroll entrance, driven by CSS scroll-driven animations. No client JS.
- * Browsers without support render content normally, which is the correct
- * fallback: visible beats animated.
- */
-/*
- * Scroll entrance. Deliberately animates transform only, never opacity.
- *
- * Scroll-driven animations do not always complete for elements near the end of
- * the document, and an incomplete opacity animation leaves content invisible.
- * Translating a always-opaque element degrades to "slightly offset" in the
- * worst case instead of "unreadable", so readability never depends on motion.
- */
-@keyframes lift {
+/* Pointer-following glow. Position comes from the Spotlight component. */
+.spotlight {
+  background: radial-gradient(
+    34rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in oklch, var(--color-accent) 7%, transparent),
+    transparent 70%
+  );
+}
+
+/* Shared elements (project titles) glide between the list and the page. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+/* Headline entrance: each letter rises out of a clipping mask. */
+@keyframes unmask {
   from {
-    transform: translateY(14px);
+    transform: translateY(105%);
   }
   to {
     transform: none;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 22%;
-    }
+@utility animate-unmask {
+  animation: unmask 0.9s var(--ease-out-quint) both;
+}
+
+/* The globe settles in rather than popping. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-settle {
+  animation: settle 1.2s var(--ease-out-quint) both;
+}
+
+/*
+ * Scroll entrance, driven by the Reveal component.
+ *
+ * Content is visible by default. Reveal only hides an element that is still
+ * below the fold once JS has run, then shows it when it scrolls into view, so
+ * no-JS and reduced-motion visitors never get hidden content.
+ */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 0.7s var(--ease-out-quint),
+    transform 0.7s var(--ease-out-quint);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,47 +214,11 @@
     scroll-behavior: auto !important;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
-}
-
-/* rehype-pretty-code output, highlighted at build time by Shiki. */
-[data-rehype-pretty-code-figure] pre {
-  overflow-x: auto;
-  border: 1px solid var(--color-line-soft);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-sunken);
-  padding-block: 1rem;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-}
-
-[data-rehype-pretty-code-figure] code {
-  display: grid;
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-[data-rehype-pretty-code-figure] code > [data-line] {
-  padding-inline: 1.125rem;
-}
-
-[data-rehype-pretty-code-title] {
-  border: 1px solid var(--color-line-soft);
-  border-bottom: none;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background-color: var(--color-sunken);
-  padding: 0.5rem 1.125rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-ink-muted);
-}
-
-[data-rehype-pretty-code-title] + pre {
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 /*

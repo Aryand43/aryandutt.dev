@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageIntro } from "@/components/page-intro";
+import { Reveal } from "@/components/reveal";
 import { education, experience } from "@/lib/data/experience";
 
 export const metadata: Metadata = {
@@ -20,41 +21,40 @@ export default function ExperiencePage() {
 
       <ol className="border-t border-line-soft">
         {experience.map((role) => (
-          <li
-            key={role.slug}
-            className="reveal grid gap-x-8 gap-y-3 border-b border-line-soft py-8 lg:grid-cols-[10rem_1fr]"
-          >
-            <div className="lg:pt-1">
-              <p className="label">{role.period}</p>
-            </div>
+          <li key={role.slug}>
+            <Reveal className="grid gap-x-8 gap-y-3 border-b border-line-soft py-8 lg:grid-cols-[10rem_1fr]">
+              <div className="lg:pt-1">
+                <p className="label">{role.period}</p>
+              </div>
 
-            <div>
-              <h2 className="text-lg font-medium">{role.company}</h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                {role.role} · {role.location}
-              </p>
+              <div>
+                <h2 className="text-lg font-medium">{role.company}</h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {role.role}
+                  {role.mode ? ` · ${role.mode}` : null} · {role.location}
+                </p>
 
-              <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-ink-muted">
-                {role.summary}
-              </p>
+                <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-ink-muted">
+                  {role.summary}
+                </p>
 
-              <ul className="mt-4 space-y-2 empty:hidden">
-                {role.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="max-w-2xl text-pretty text-sm leading-relaxed text-ink-faint"
-                  >
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-
-            </div>
+                <ul className="mt-4 space-y-2 empty:hidden">
+                  {role.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="max-w-2xl text-pretty text-sm leading-relaxed text-ink-faint"
+                    >
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </li>
         ))}
       </ol>
 
-      <section className="reveal pt-16">
+      <section className="pt-16">
         <h2 className="label border-b border-line-soft pb-4">Education</h2>
         <ul className="mt-2">
           {education.map((item) => (

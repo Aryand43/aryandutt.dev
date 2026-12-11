@@ -6,6 +6,8 @@ export type Experience = {
   location: string;
   /** Employment type and work mode, as listed on the record. */
   engagement: string;
+  /** Shown beside the role title wherever the role is listed, e.g. "Remote". */
+  mode?: string;
   kind: "research" | "engineering" | "service";
   summary: string;
   /** One concise impact statement for the compact timeline. */
@@ -22,7 +24,7 @@ export const experience: Experience[] = [
     slug: "tiktok",
     company: "TikTok",
     role: "Software Engineer Intern",
-    period: "Dec 2026 – Present",
+    period: "Dec 2026 to Present",
     location: "Singapore",
     engagement: "Internship",
     kind: "engineering",
@@ -36,7 +38,7 @@ export const experience: Experience[] = [
     slug: "akro",
     company: "Akro",
     role: "Member of Technical Staff, AI Engineer",
-    period: "Oct – Nov 2026",
+    period: "Oct to Nov 2026",
     location: "Singapore",
     engagement: "Hybrid",
     kind: "engineering",
@@ -57,7 +59,7 @@ export const experience: Experience[] = [
     slug: "ntu-sc3dp-ura",
     company: "NTU Singapore Centre for 3D Printing",
     role: "Undergraduate Research Assistant",
-    period: "Jul – Sep 2026",
+    period: "Jul to Sep 2026",
     location: "Singapore",
     engagement: "On-site",
     kind: "research",
@@ -76,7 +78,7 @@ export const experience: Experience[] = [
     slug: "intersystems",
     company: "InterSystems",
     role: "Software Engineer Intern",
-    period: "May – Jul 2026",
+    period: "May to Jul 2026",
     location: "Singapore",
     engagement: "Full-time, on-site",
     kind: "engineering",
@@ -96,9 +98,10 @@ export const experience: Experience[] = [
     slug: "mit-julia-lab",
     company: "Massachusetts Institute of Technology, Julia Lab",
     role: "Research Intern",
-    period: "Jul 2025 – Mar 2026",
+    period: "Jul 2025 to Mar 2026",
     location: "Cambridge, MA",
     engagement: "Remote",
+    mode: "Remote",
     kind: "research",
     summary:
       "Collaborated with MIT EECS PhD candidate Nicholas Klugman on scientific ML for robust control, under PI Dr. Chris Rackauckas.",
@@ -115,9 +118,10 @@ export const experience: Experience[] = [
     slug: "ntu-sc3dp",
     company: "NTU Singapore Centre for 3D Printing",
     role: "Research Intern",
-    period: "Jan – Jul 2025",
+    period: "Jan to Jul 2025",
     location: "Singapore",
-    engagement: "Hybrid",
+    engagement: "Part-time",
+    mode: "Part-time",
     kind: "research",
     summary:
       "Research intern with Prof. Paulo Bartolo before starting undergraduate studies. The work formed part of a formal invention disclosure on adaptive thermal imaging.",
@@ -133,7 +137,7 @@ export const experience: Experience[] = [
     slug: "seaqr",
     company: "SEAQR",
     role: "Software Engineer Intern",
-    period: "Mar – May 2025",
+    period: "Mar to May 2025",
     location: "Singapore",
     engagement: "Remote",
     kind: "engineering",
@@ -151,7 +155,7 @@ export const experience: Experience[] = [
     slug: "tagit",
     company: "Tagit",
     role: "Software Engineer Intern",
-    period: "Jan – Mar 2025",
+    period: "Jan to Mar 2025",
     location: "Singapore",
     engagement: "On-site",
     kind: "engineering",
@@ -168,7 +172,7 @@ export const experience: Experience[] = [
     slug: "biometallica",
     company: "BioMetallica",
     role: "Software Engineer Intern",
-    period: "Oct – Dec 2024",
+    period: "Oct to Dec 2024",
     location: "Singapore",
     engagement: "On-site",
     kind: "engineering",
@@ -185,7 +189,7 @@ export const experience: Experience[] = [
     slug: "general-learning",
     company: "General Learning (YC F24)",
     role: "Software Engineer Intern",
-    period: "Aug – Oct 2024",
+    period: "Aug to Oct 2024",
     location: "London, UK",
     engagement: "Remote",
     kind: "engineering",
@@ -201,7 +205,7 @@ export const experience: Experience[] = [
     slug: "mha-singapore",
     company: "Ministry of Home Affairs, Singapore",
     role: "National Service",
-    period: "Nov 2022 – Oct 2024",
+    period: "Nov 2022 to Oct 2024",
     location: "Singapore",
     engagement: "Full-time, on-site",
     kind: "service",
@@ -244,11 +248,11 @@ export const education: Education[] = [
       "Computer Networks",
       "Software Engineering",
     ],
-    period: "2025 – 2028",
+    period: "2025 to 2028",
   },
   {
     school: "International Baccalaureate",
     credential: "IB Diploma",
-    period: "Aug 2020 – May 2022",
+    period: "Aug 2020 to May 2022",
   },
 ];

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageIntro } from "@/components/page-intro";
+import { Reveal } from "@/components/reveal";
 import { education } from "@/lib/data/experience";
 import {
   honors,
@@ -26,31 +27,25 @@ export default function AboutPage() {
     <div className="mx-auto max-w-5xl px-6 pb-16">
       <PageIntro title="About" />
 
-      <section className="max-w-xl space-y-5 text-pretty leading-[1.75] text-ink-muted">
+      <section
+        className="animate-rise max-w-xl space-y-5 text-pretty leading-[1.75] text-ink-muted"
+        style={{ animationDelay: "220ms" }}
+      >
         <p>
           I&apos;m a computer science undergraduate at NTU Singapore, with a
-          minor in Mathematics, and a software engineer intern at TikTok
+          minor in Mathematics. I&apos;m a software engineer intern at TikTok,
           working on distributed payment infrastructure.
         </p>
         <p>
-          At the MIT Julia Lab I worked under Dr. Chris Rackauckas on
-          NeuralLyapunov.jl, in the part of scientific machine learning where
-          numerical solvers and learned models have to agree with each other.
-          At NTU&apos;s Singapore Centre for 3D Printing I returned on a
-          research bursary to work on melt-pool monitoring in metal printing
-          and, with Malvern Panalytical, on XRF models for mineralogical and
-          elemental analysis.
+          I did research at the MIT Julia Lab on NeuralLyapunov.jl, and at
+          NTU&apos;s Centre for 3D Printing on melt-pool monitoring and XRF
+          models. My industry work includes the AIS feature pipeline at Akro,
+          Ansible automation for InterSystems IRIS, and transaction anomaly
+          detection at Tagit.
         </p>
         <p>
-          In industry I have built the AIS feature pipeline behind a
-          production maritime risk model at Akro, an Ansible framework for
-          high-availability InterSystems IRIS deployments, and transaction
-          anomaly detection for digital banking at Tagit.
-        </p>
-        <p>
-          Before university I served two years of National Service in
-          Singapore&apos;s Protective Security Command, safeguarding critical
-          national infrastructure.
+          I served two years of National Service in the Protective Security
+          Command.
         </p>
       </section>
 
@@ -58,14 +53,18 @@ export default function AboutPage() {
         <h2 className={HEADING}>Honours</h2>
         <ul>
           {honors.map((honor) => (
-            <li key={honor.name} className={ROW}>
-              <div>
-                <p className="font-medium">{honor.name}</p>
-                {honor.detail ? (
-                  <p className="mt-0.5 text-sm text-ink-muted">{honor.detail}</p>
-                ) : null}
-              </div>
-              <p className="label pt-1 sm:text-right">{honor.date}</p>
+            <li key={honor.name}>
+              <Reveal className={ROW}>
+                <div>
+                  <p className="font-medium">{honor.name}</p>
+                  {honor.detail ? (
+                    <p className="mt-0.5 text-sm text-ink-muted">
+                      {honor.detail}
+                    </p>
+                  ) : null}
+                </div>
+                <p className="label pt-1 sm:text-right">{honor.date}</p>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -75,15 +74,17 @@ export default function AboutPage() {
         <h2 className={HEADING}>University</h2>
         <ul>
           {organizations.map((org) => (
-            <li key={org.name} className={ROW}>
-              <div>
-                <p className="font-medium">{org.name}</p>
-                <p className="mt-0.5 text-sm text-ink-muted">{org.role}</p>
-                {org.detail ? (
-                  <p className="mt-1 text-sm text-ink-faint">{org.detail}</p>
-                ) : null}
-              </div>
-              <p className="label pt-1 sm:text-right">{org.period}</p>
+            <li key={org.name}>
+              <Reveal className={ROW}>
+                <div>
+                  <p className="font-medium">{org.name}</p>
+                  <p className="mt-0.5 text-sm text-ink-muted">{org.role}</p>
+                  {org.detail ? (
+                    <p className="mt-1 text-sm text-ink-faint">{org.detail}</p>
+                  ) : null}
+                </div>
+                <p className="label pt-1 sm:text-right">{org.period}</p>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -93,14 +94,16 @@ export default function AboutPage() {
         <h2 className={HEADING}>Education</h2>
         <ul>
           {education.map((item) => (
-            <li key={item.school} className={ROW}>
-              <div>
-                <p className="font-medium">{item.school}</p>
-                <p className="mt-0.5 text-sm text-ink-muted">
-                  {item.credential}
-                </p>
-              </div>
-              <p className="label pt-1 sm:text-right">{item.period}</p>
+            <li key={item.school}>
+              <Reveal className={ROW}>
+                <div>
+                  <p className="font-medium">{item.school}</p>
+                  <p className="mt-0.5 text-sm text-ink-muted">
+                    {item.credential}
+                  </p>
+                </div>
+                <p className="label pt-1 sm:text-right">{item.period}</p>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -126,15 +129,17 @@ export default function AboutPage() {
         <ul className="mt-8 space-y-10">
           {recommendations.map((rec) => (
             <li key={rec.name}>
-              <figure className="max-w-2xl">
-                <blockquote className="text-pretty leading-[1.75] text-ink-muted">
-                  {rec.quote}
-                </blockquote>
-                <figcaption className="mt-3 text-sm">
-                  <span className="font-medium">{rec.name}</span>
-                  <span className="text-ink-faint">, {rec.title}</span>
-                </figcaption>
-              </figure>
+              <Reveal>
+                <figure className="max-w-2xl">
+                  <blockquote className="text-pretty leading-[1.75] text-ink-muted">
+                    {rec.quote}
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm">
+                    <span className="font-medium">{rec.name}</span>
+                    <span className="text-ink-faint">, {rec.title}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
             </li>
           ))}
         </ul>

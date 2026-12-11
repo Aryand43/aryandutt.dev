@@ -25,6 +25,5 @@ export const resumeRequestHref = `mailto:${siteConfig.email}?subject=${encodeURI
 export const navItems = [
   { href: "/work", label: "Work" },
   { href: "/experience", label: "Experience" },
-  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ] as const;

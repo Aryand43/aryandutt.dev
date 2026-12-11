@@ -5,22 +5,19 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // /blog was renamed to /writing; keep the old URLs resolvable.
   async redirects() {
     return [
-      { source: "/blog", destination: "/writing", permanent: true },
-      { source: "/blog/:slug", destination: "/writing/:slug", permanent: true },
+      // Writing is not published at the moment; old links land on the home page.
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/blog/:slug", destination: "/", permanent: false },
+      { source: "/writing", destination: "/", permanent: false },
+      { source: "/writing/:slug", destination: "/", permanent: false },
       { source: "/projects", destination: "/work", permanent: true },
       // Research was folded into Experience and About.
       { source: "/research", destination: "/experience", permanent: true },
       {
         source: "/work/systematic-trading-research-platform",
         destination: "/work/agentic-trading-research-platform",
-        permanent: true,
-      },
-      {
-        source: "/writing/hello-world",
-        destination: "/writing/between-solvers-and-models",
         permanent: true,
       },
     ];

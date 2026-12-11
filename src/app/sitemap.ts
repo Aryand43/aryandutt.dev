@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 import { projects } from "@/lib/data/projects";
-import { getAllPosts } from "@/lib/writing";
 import { navItems, siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,12 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "yearly" as const,
       priority: 0.7,
-    })),
-    ...getAllPosts().map((post) => ({
-      url: `${siteConfig.url}/writing/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
     })),
   ];
 }
