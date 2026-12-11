@@ -21,19 +21,14 @@ export const experience: Experience[] = [
   {
     slug: "tiktok",
     company: "TikTok",
-    role: "Incoming Software Engineer Intern",
-    period: "Jan – Apr 2027",
+    role: "Software Engineer Intern",
+    period: "Dec 2026 – Present",
     location: "Singapore",
-    engagement: "Internship, on-site",
+    engagement: "Internship",
     kind: "engineering",
-    summary:
-      "Joining the Global Live Transaction team to work on distributed payment infrastructure.",
-    impact:
-      "Joining the Global Live Transaction team as a software engineer intern, on the distributed payment infrastructure that team owns.",
-    highlights: [
-      "Incoming on the Global Live Transaction team.",
-      "Distributed payment infrastructure. Starting January 2027.",
-    ],
+    summary: "Distributed payment infrastructure.",
+    impact: "Distributed payment infrastructure.",
+    highlights: [],
     tags: ["Distributed Systems", "Payments", "Infrastructure"],
     featured: true,
   },
@@ -41,14 +36,14 @@ export const experience: Experience[] = [
     slug: "akro",
     company: "Akro",
     role: "Member of Technical Staff, AI Engineer",
-    period: "Oct 2026 – Present",
+    period: "Oct – Nov 2026",
     location: "Singapore",
     engagement: "Hybrid",
     kind: "engineering",
     summary:
-      "Selected as an SGInnovate Summation Programme Fellow. Developing machine learning features from AIS ship-position data for a maritime vessel risk model.",
+      "Built the AIS feature pipeline behind a production risk model for real-time maritime awareness, turning billions of ship positions into behavioural signals. Selected as an SGInnovate Summation Programme Fellow.",
     impact:
-      "Building machine learning features from AIS ship-position data for a maritime vessel risk model, over a ClickHouse pipeline that makes billions of live positions testable region-wide.",
+      "Built the AIS feature pipeline behind a production maritime risk model, turning billions of ship positions into behavioural signals.",
     highlights: [
       "Shaped the deployed risk models through three experiments: dropping a feature that failed on live data, setting a 60 day minimum scoring history, and a port-list release.",
       "Expanded coverage with 20+ tested features, among them going dark, loitering, stops at sea, spoofing, and ship-to-ship meetings, each planned up front and judged by grouped cross-validation.",
@@ -75,6 +70,7 @@ export const experience: Experience[] = [
       "Developed AI-driven XRF regression models for mineralogical and elemental analysis of metal powders, in collaboration with Malvern Panalytical.",
     ],
     tags: ["Research", "SC3DP", "Change-Point Detection", "XRF", "Python"],
+    featured: true,
   },
   {
     slug: "intersystems",
@@ -135,21 +131,21 @@ export const experience: Experience[] = [
   },
   {
     slug: "seaqr",
-    company: "SEAQR Robotics",
+    company: "SEAQR",
     role: "Software Engineer Intern",
     period: "Mar – May 2025",
     location: "Singapore",
     engagement: "Remote",
     kind: "engineering",
     summary:
-      "SEAQR is a marine robotics startup founded by Harvard University researchers, bringing situational awareness to maritime stakeholders.",
+      "SEAQR (since rebranded) is a robotics startup founded by Harvard University researchers, building autonomous sensing and monitoring systems.",
     impact:
       "Delivered the customer-facing real-time sensor dashboard end to end, a critical product component, with live aircraft tracking, weather and low-latency video behind it.",
     highlights: [
       "Delivered the customer-facing real-time sensor dashboard end to end, a critical product component, using Python, Django, PostgreSQL and REST APIs.",
       "Enabled live aircraft tracking, weather and video by integrating an ADS-B receiver (dump1090, Leaflet.js), the OpenWeatherMap API and low-latency camera feeds.",
     ],
-    tags: ["Django", "PostgreSQL", "REST APIs", "Marine Robotics"],
+    tags: ["Django", "PostgreSQL", "REST APIs", "Robotics"],
   },
   {
     slug: "tagit",
@@ -167,7 +163,6 @@ export const experience: Experience[] = [
       "Delivered a Streamlit transaction-monitoring dashboard with ingestion and cleaning pipelines, spending analytics, data export and reusable modules.",
     ],
     tags: ["Anomaly Detection", "Isolation Forest", "scikit-learn", "Streamlit"],
-    featured: true,
   },
   {
     slug: "biometallica",
@@ -220,24 +215,6 @@ export const experience: Experience[] = [
     ],
     tags: ["National Service", "Critical Infrastructure", "Operations"],
   },
-  {
-    slug: "stealth-startup",
-    company: "Stealth Startup",
-    role: "Software Engineer Intern",
-    period: "Jun – Oct 2022",
-    location: "Singapore",
-    engagement: "Remote, under NDA",
-    kind: "engineering",
-    summary:
-      "Built AI prototypes and internal tools for early-stage startups, working directly with founders and investors.",
-    impact:
-      "Automated title generation for product demo videos on an e-commerce marketplace, a tool now being integrated into the product's upload workflow.",
-    highlights: [
-      "Automated title generation for product demo videos on an e-commerce marketplace by building a Python and OpenCV video-processing tool under its lead investor, after comparing LLMs from OpenAI, Google, Meta, Mistral and Anthropic. It is now being integrated into the product upload workflow.",
-      "Enabled an edtech startup preparing undergraduates for financial-services careers to prototype courses, by building generative AI labs on credit cards and mortgages.",
-    ],
-    tags: ["OpenCV", "Generative AI", "Prototyping", "Python"],
-  },
 ];
 
 export type Education = {
@@ -267,7 +244,7 @@ export const education: Education[] = [
       "Computer Networks",
       "Software Engineering",
     ],
-    period: "Aug 2025 – May 2028 (expected)",
+    period: "2025 – 2028",
   },
   {
     school: "International Baccalaureate",

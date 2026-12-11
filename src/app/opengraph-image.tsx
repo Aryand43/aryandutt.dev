@@ -10,7 +10,6 @@ const BASE = "#16181c";
 const INK = "#f5f4f1";
 const MUTED = "#a8adb5";
 const FAINT = "#767c86";
-const ACCENT = "#5cc8f0";
 const LINE = "#2b2f36";
 
 /** Social card, generated at build time to match the site's visual system. */
@@ -42,9 +41,6 @@ export default function OpengraphImage() {
           }}
         >
           <span>{`${siteConfig.name.toUpperCase()} / SINGAPORE`}</span>
-          <span style={{ marginLeft: "auto", color: ACCENT }}>
-            ● AVAILABLE
-          </span>
         </div>
 
         <div
@@ -56,14 +52,11 @@ export default function OpengraphImage() {
             padding: "0 64px",
           }}
         >
-          <div style={{ fontSize: 62, lineHeight: 1.1, letterSpacing: -2 }}>
-            I build reliable systems at the
+          <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -3 }}>
+            {siteConfig.name}
           </div>
-          <div style={{ fontSize: 62, lineHeight: 1.1, letterSpacing: -2 }}>
-            edge of research and performance.
-          </div>
-          <div style={{ display: "flex", marginTop: 32, fontSize: 26, color: MUTED }}>
-            {`${siteConfig.role} · Distributed systems, scientific ML, quantitative research`}
+          <div style={{ display: "flex", marginTop: 28, fontSize: 30, color: MUTED }}>
+            {siteConfig.role}
           </div>
         </div>
 
@@ -79,9 +72,9 @@ export default function OpengraphImage() {
           }}
         >
           <span>TIKTOK</span>
-          <span>SMART</span>
           <span>MIT JULIA LAB</span>
           <span>INTERSYSTEMS</span>
+          <span>AKRO</span>
           <span style={{ marginLeft: "auto", color: MUTED }}>
             {siteConfig.url.replace("https://", "")}
           </span>

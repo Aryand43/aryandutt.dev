@@ -27,7 +27,7 @@ export const locations: GlobeLocation[] = [
     coordinates: [103.8, 1.35],
     home: true,
     roles: [
-      { org: "TikTok", mode: "Incoming" },
+      { org: "TikTok", mode: "On-site" },
       { org: "Akro", mode: "Hybrid" },
       { org: "NTU SC3DP", mode: "On-site" },
       { org: "InterSystems", mode: "On-site" },
@@ -36,7 +36,6 @@ export const locations: GlobeLocation[] = [
       { org: "Tagit", mode: "On-site" },
       { org: "BioMetallica", mode: "On-site" },
       { org: "Ministry of Home Affairs", mode: "On-site" },
-      { org: "Stealth Startup", mode: "Remote" },
     ],
   },
   {

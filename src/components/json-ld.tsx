@@ -12,7 +12,7 @@ export function JsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: `mailto:${siteConfig.email}`,
-    jobTitle: "Computer Science Undergraduate",
+    jobTitle: "Software Engineer Intern",
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
@@ -23,15 +23,11 @@ export function JsonLd() {
       "@type": "CollegeOrUniversity",
       name: "Nanyang Technological University Singapore",
     },
-    worksFor: experience.slice(0, 3).map((role) => ({
-      "@type": "Organization",
-      name: role.company,
-    })),
+    worksFor: { "@type": "Organization", name: experience[0]?.company },
     knowsAbout: [
       "Distributed systems",
       "Quantitative finance",
       "Scientific machine learning",
-      "Probabilistic risk modelling",
       "Data infrastructure",
     ],
     sameAs: [siteConfig.links.linkedin],

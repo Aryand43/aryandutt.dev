@@ -3,9 +3,8 @@
 /* ---------------------------------------------------------------
    Design tokens.
 
-   Graphite base, warm off-white type, one electric cyan accent.
-   The accent is load-bearing: it marks links, focus, active state,
-   and live indicators. It is never used decoratively.
+   Flat graphite base, warm off-white type, one cyan accent.
+   The accent marks hover and focus only. It is never decorative.
    --------------------------------------------------------------- */
 @theme {
   --color-base: oklch(0.155 0.005 250);
@@ -14,16 +13,13 @@
 
   --color-ink: oklch(0.965 0.004 85);
   --color-ink-muted: oklch(0.74 0.006 250);
-  --color-ink-faint: oklch(0.575 0.008 250);
+  --color-ink-faint: oklch(0.63 0.008 250);
 
   --color-line: oklch(0.265 0.007 250);
   --color-line-soft: oklch(0.225 0.006 250);
 
   --color-accent: oklch(0.79 0.145 210);
   --color-accent-dim: oklch(0.62 0.115 210);
-  /* Warm end of the background gradient. Never used for UI: cyan stays the
-     only interactive colour. */
-  --color-ember: oklch(0.634 0.137 53.4);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -69,30 +65,6 @@
 
   body {
     background-color: var(--color-base);
-    /*
-     * Static cool-to-warm gradient for phones and anything without WebGL.
-     *
-     * It is anchored to the page, not the viewport: cyan haze at the top of the
-     * document, ember at the bottom. Scrolling walks through it with no
-     * JavaScript at all. On desktop the animated WebGL layer covers this once it
-     * loads, using the same colours, so there is no visible hand-off.
-     *
-     * The top layer is a faint grain. Dark gradients band into visible contour
-     * lines on 8-bit screens, and a little noise dissolves them.
-     */
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0.025'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(
-        56rem 36rem at 88% 0%,
-        color-mix(in oklch, var(--color-accent) 10%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        64rem 44rem at 18% 100%,
-        color-mix(in oklch, var(--color-ember) 17%, transparent),
-        transparent 72%
-      );
-    background-repeat: repeat, no-repeat, no-repeat;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -127,7 +99,7 @@
   text-wrap: pretty;
 }
 
-/* Section index label: `01 / SELECTED WORK` */
+/* Small mono label for section headings and dates. Use sparingly. */
 @utility label {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -135,15 +107,6 @@
   letter-spacing: var(--text-meta--letter-spacing);
   text-transform: uppercase;
   color: var(--color-ink-faint);
-}
-
-/* Fine technical grid, sits behind the hero at low opacity. */
-@utility grid-field {
-  background-image:
-    linear-gradient(to right, var(--color-line-soft) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line-soft) 1px, transparent 1px);
-  background-size: 72px 72px;
-  opacity: 0.5;
 }
 
 /* ---------------------------------------------------------------

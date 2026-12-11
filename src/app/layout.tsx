@@ -4,11 +4,8 @@ import { GeistSans } from "geist/font/sans";
 import { ViewTransitions } from "next-view-transitions";
 
 import { JsonLd } from "@/components/json-ld";
-import { ScrollBackground } from "@/components/scroll-background";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { StatusBar } from "@/components/status-bar";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -28,7 +25,8 @@ export const metadata: Metadata = {
     "Distributed systems",
     "Quantitative finance",
     "Scientific machine learning",
-    "Probabilistic risk modelling",
+    "TikTok",
+    "MIT Julia Lab",
     "C++",
     "Julia",
   ],
@@ -68,8 +66,6 @@ export default function RootLayout({
       <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
         <body className="min-h-dvh">
           <JsonLd />
-          <ScrollBackground />
-          <ScrollProgress />
 
           <a
             href="#main"
@@ -79,7 +75,6 @@ export default function RootLayout({
           </a>
 
           <div className="flex min-h-dvh flex-col">
-            <StatusBar />
             <SiteHeader />
             <main id="main" className="flex-1">
               {children}

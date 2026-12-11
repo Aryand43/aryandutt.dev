@@ -26,9 +26,8 @@ export default function WritingPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 pb-16">
       <PageIntro
-        index="04"
         title="Writing"
-        description="Research notes on the systems and problems I spend my time inside."
+        description="Notes on systems, models, and the work between them."
       />
 
       {posts.length === 0 ? (
@@ -50,16 +49,16 @@ export default function WritingPage() {
           </ul>
         </section>
       ) : (
-        <div className="mt-10">
+        <div className="border-t border-line-soft">
           {featured ? (
             <article className="reveal border-b border-line-soft py-8">
               <div className="flex flex-wrap items-baseline gap-x-4">
-                <p className="label text-accent">Featured</p>
+                <p className="label">Latest</p>
                 <p className="label ml-auto">
                   {formatDate(featured.date)} · {featured.readingTime} min read
                 </p>
               </div>
-              <h2 className="mt-4 max-w-2xl text-balance text-display font-medium">
+              <h2 className="mt-4 max-w-2xl text-balance text-title font-medium">
                 <Link
                   href={`/writing/${featured.slug}`}
                   className="transition-colors hover:text-accent"
@@ -70,13 +69,6 @@ export default function WritingPage() {
               <p className="mt-4 max-w-2xl text-pretty text-lead leading-relaxed text-ink-muted">
                 {featured.description}
               </p>
-              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
-                {featured.tags.map((tag) => (
-                  <li key={tag} className="label">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
             </article>
           ) : null}
 
@@ -86,8 +78,7 @@ export default function WritingPage() {
               className="reveal border-b border-line-soft py-7"
             >
               <div className="flex flex-wrap items-baseline gap-x-4">
-                <p className="label">{post.tags.join(" · ")}</p>
-                <p className="label ml-auto">
+                <p className="label">
                   {formatDate(post.date)} · {post.readingTime} min read
                 </p>
               </div>

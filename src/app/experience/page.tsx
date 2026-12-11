@@ -6,48 +6,39 @@ import { education, experience } from "@/lib/data/experience";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Complete record: research and engineering roles across TikTok, Akro, NTU, the MIT Julia Lab, InterSystems, YC-backed startups, and Singapore's Ministry of Home Affairs.",
+    "Engineering and research roles across TikTok, Akro, InterSystems, the MIT Julia Lab, and NTU.",
   alternates: { canonical: "/experience" },
 };
-
-const KIND_LABEL = {
-  research: "Research",
-  engineering: "Engineering",
-  service: "Service",
-} as const;
 
 export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-5xl px-6 pb-16">
       <PageIntro
-        index="02"
         title="Experience"
-        description="Twelve roles across research labs, startups, and enterprise data platforms, in reverse chronological order."
+        description="Engineering and research roles, most recent first."
       />
 
-      <ol className="mt-10">
+      <ol className="border-t border-line-soft">
         {experience.map((role) => (
           <li
             key={role.slug}
             className="reveal grid gap-x-8 gap-y-3 border-b border-line-soft py-8 lg:grid-cols-[10rem_1fr]"
           >
             <div className="lg:pt-1">
-              <p className="label">{KIND_LABEL[role.kind]}</p>
-              <p className="label mt-1.5 text-ink-muted">{role.period}</p>
+              <p className="label">{role.period}</p>
             </div>
 
             <div>
-              <h2 className="text-title font-medium">{role.role}</h2>
+              <h2 className="text-lg font-medium">{role.company}</h2>
               <p className="mt-1 text-sm text-ink-muted">
-                {role.company} · {role.location}
+                {role.role} · {role.location}
               </p>
-              <p className="label mt-1">{role.engagement}</p>
 
               <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-ink-muted">
                 {role.summary}
               </p>
 
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 space-y-2 empty:hidden">
                 {role.highlights.map((highlight) => (
                   <li
                     key={highlight}
@@ -58,13 +49,6 @@ export default function ExperiencePage() {
                 ))}
               </ul>
 
-              <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
-                {role.tags.map((tag) => (
-                  <li key={tag} className="label">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
             </div>
           </li>
         ))}

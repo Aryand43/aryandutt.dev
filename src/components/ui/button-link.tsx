@@ -1,17 +1,15 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { Link } from "next-view-transitions";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary";
 
 const VARIANTS: Record<Variant, string> = {
-  primary:
-    "border-accent/40 bg-accent/10 text-accent hover:border-accent/70 hover:bg-accent/15",
-  secondary: "border-line bg-raise text-ink hover:border-ink-faint",
-  ghost: "border-transparent text-ink-muted hover:text-ink",
+  primary: "border-ink bg-ink text-(--color-base) hover:bg-ink/85",
+  secondary: "border-line text-ink hover:border-ink-faint",
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm transition-colors [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors";
 
 export function ButtonLink({
   href,

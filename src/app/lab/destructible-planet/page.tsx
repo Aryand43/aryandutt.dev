@@ -53,7 +53,7 @@ export default function DestructiblePlanetPage() {
       </div>
 
       <PageIntro
-        index="LAB"
+        eyebrow="Lab"
         title="Destructible planet"
         description="Click the planet to land an impact. Each hit throws sparks from the point you struck; enough of them and the whole thing comes apart."
       />

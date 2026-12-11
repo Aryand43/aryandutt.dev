@@ -1,22 +1,19 @@
 export function PageIntro({
-  index,
+  eyebrow,
   title,
   description,
   children,
 }: {
-  index: string;
+  /** Optional small label above the title. Most pages do not need one. */
+  eyebrow?: string;
   title: string;
   description?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <header className="border-b border-line-soft pt-16 pb-12">
-      <p className="label animate-fade">
-        <span className="text-ink-muted">{index}</span>
-        <span className="mx-2 text-line">/</span>
-        <span>{title.toUpperCase()}</span>
-      </p>
-      <h1 className="animate-rise mt-5 max-w-3xl text-balance text-display font-medium">
+    <header className="pt-16 pb-10 sm:pt-20">
+      {eyebrow ? <p className="label animate-fade mb-5">{eyebrow}</p> : null}
+      <h1 className="animate-rise max-w-3xl text-balance text-display font-medium">
         {title}
       </h1>
       {description ? (

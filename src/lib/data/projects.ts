@@ -18,47 +18,78 @@ export type Project = {
   repo?: string;
   demo?: string;
   paper?: string;
-  /** Ordered by career signal, not chronology. */
+  /** Highlighted on the home page and at the top of /work. */
   featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    slug: "cpp-limit-order-book",
-    title: "C++ Limit Order Book with Latency Instrumentation",
+    slug: "bitemporal-market-data-store",
+    title: "Bitemporal Market Data Store",
     thesis:
-      "A matching engine that treats latency as a measured quantity rather than an assumption.",
-    period: "Sep 2026 – Present",
+      "A C++20 store that returns a company's financial figures as they were known on a given date, so backtests cannot see later revisions.",
+    period: "Dec 2026 – Present",
     category: "Quant",
     problem:
-      "Order book simulators typically model matching logic but ignore the timing behaviour that determines real execution quality. Without instrumentation, latency and order expiration stay invisible until they cost money.",
+      "Reported financial figures are revised after publication. A backtest that reads today's value for a past date is using information nobody had at the time, and that look-ahead bias inflates results.",
     approach: [
-      "Developed a C++17 limit order book simulator with price-time matching, order expiration and configurable execution delays.",
-      "Instrumented the execution path to record per-order timing across the matching lifecycle.",
-      "Enabled latency-aware strategy evaluation by instrumenting P99 and P99.9 execution latency, slippage and cancellations, exported as structured CSV logs.",
+      "Stores every figure with its publication time in append-only memory-mapped files, and answers point-in-time queries by binary search on publication time.",
+      "Runs a leak audit that compares the answer known on the query date with the answer known today.",
+      "Uses a lock-free single-writer, multi-reader design, so readers never block ingestion.",
     ],
-    outcome:
-      "Produces a post-trade dataset that makes tail latency and slippage directly measurable rather than inferred.",
-    stack: ["C++17", "CMake", "Market Microstructure", "Latency Analysis"],
+    stack: ["C++20", "CMake", "Memory-mapped I/O", "Lock-free"],
     featured: true,
   },
   {
-    slug: "systematic-trading-research-platform",
-    title: "Systematic Trading Research Platform",
+    slug: "maritime-ais-feature-pipeline",
+    title: "Maritime Risk Model AIS Feature Pipeline",
     thesis:
-      "A research harness for systematic strategies, built so a signal has to survive data it was never fitted on.",
-    period: "Jun 2026 – Present",
+      "The feature pipeline behind a production risk model for real-time maritime awareness, built over billions of ship positions.",
+    period: "Oct 2026 – Nov 2026",
+    category: "ML",
+    association: "Akro",
+    problem:
+      "A vessel risk model needs behaviour, and AIS gives only raw positions: billions of them, with gaps. The features have to hold up on data the model was not fitted on before they reach production scoring.",
+    approach: [
+      "Turned billions of AIS ship positions into behavioural features covering movement patterns, port activity and signal gaps.",
+      "Ran more than 15 modelling experiments on held-out data, which shaped the features in the deployed model.",
+      "Published features and model outputs to S3 for the production scoring pipeline.",
+    ],
+    stack: ["Python", "ClickHouse", "AWS S3", "AIS"],
+    featured: true,
+  },
+  {
+    slug: "agentic-trading-research-platform",
+    title: "Agentic Trading Research Platform",
+    thesis:
+      "An end-to-end algorithmic-trading research platform, from LLM-based strategy discovery to risk evaluation.",
+    period: "Jul 2026 – Sep 2026",
     category: "Quant",
     problem:
-      "Most strategy research scores a hypothesis on the same data that shaped it, so in-sample Sharpe keeps rewarding signals that will not survive contact with the next year of prices. The cost of that is paid later, in live trading.",
+      "Strategy research spans idea generation, backtesting, portfolio construction and risk evaluation. When those steps live in separate scripts, results are hard to reproduce and errors pass silently between stages.",
     approach: [
-      "Developed a research platform for systematic trading strategies on daily OHLCV data, with T+1 entries, take-profit and stop-loss exits, and transaction costs.",
-      "Split the data chronologically into train, validation and test, so no evaluation ever sees a future it was fitted on.",
-      "Ranked signal hypotheses on held-out test-set utility rather than in-sample Sharpe.",
+      "Built LLM-based strategy discovery feeding a single pipeline for backtesting, portfolio construction and risk evaluation.",
+      "Developed a validation framework of more than 100 tests to keep the system reliable and the research robust.",
     ],
-    outcome:
-      "Reduces overfitting by making held-out utility the ranking criterion, so a signal that only works in sample does not survive the shortlist.",
-    stack: ["Python", "FastAPI", "TypeScript", "React"],
+    stack: ["Python", "LLMs", "Backtesting", "pytest"],
+    featured: true,
+  },
+  {
+    slug: "ansible-infrastructure-automation",
+    title: "Infrastructure Automation with Ansible",
+    thesis:
+      "Turning a manually provisioned high-availability stack into repeatable infrastructure as code.",
+    period: "Jun 2026 – Jul 2026",
+    category: "Systems",
+    association: "InterSystems",
+    contributors: "With Bryan and Aditya",
+    problem:
+      "Manual provisioning of a load-balanced stack with redundant databases is slow to reproduce and easy to drift. Recovery depends on whoever configured it last.",
+    approach: [
+      "Automated provisioning and management of a high-availability, load-balanced infrastructure stack with redundant databases.",
+      "Replaced manual server setup with declarative, repeatable Ansible playbooks.",
+    ],
+    stack: ["Ansible", "Python", "Infrastructure as Code", "High Availability"],
     featured: true,
   },
   {
@@ -76,16 +107,54 @@ export const projects: Project[] = [
       "Implemented an experimental framework on NeuralLyapunov.jl, NeuralPDE.jl, and Lux to learn Lyapunov functions for nonlinear dynamical systems.",
       "Designed controlled experiments across region-of-attraction penalty formulations and gating functions, evaluated on the Van der Pol oscillator.",
       "Automated pipelines for training diagnostics, RoA contour estimation, and experiment reporting covering loss dynamics and Lyapunov derivative validation.",
-      "Investigated how smooth against hard gating functions affect optimisation stability and RoA boundary learning.",
+      "Investigated how smooth and hard gating functions affect optimisation stability and RoA boundary learning.",
     ],
     stack: [
       "Julia",
       "NeuralLyapunov.jl",
       "NeuralPDE.jl",
       "Lux.jl",
+      "Optimization.jl",
       "ModelingToolkit.jl",
     ],
     featured: true,
+  },
+  {
+    slug: "portfolio-optimization-engine",
+    title: "Portfolio Optimization Engine",
+    thesis:
+      "A tested, modular Python engine for multi-asset risk metrics and Monte Carlo simulation.",
+    period: "Nov 2024 – Jan 2025",
+    category: "Quant",
+    problem:
+      "Portfolio analytics written in notebooks rarely survives reuse. The calculations are sound but untested, uncached, and impossible to drive from anything but the notebook itself.",
+    approach: [
+      "Architected a modular Python engine with multi-asset ingestion across equities, indices, forex, and crypto via yfinance, with joblib-backed caching.",
+      "Implemented risk and performance metrics including Sharpe ratio, VaR and CVaR at 95 percent, maximum drawdown, and Omega ratio.",
+      "Developed a Monte Carlo framework using a multivariate normal with covariance fallback to model portfolio path distributions.",
+      "Structured the codebase into separated source, simulation, calculation, and visualisation layers with pytest coverage across metrics and data pipelines.",
+      "Designed a Tkinter GUI for interactive fetching, simulation, and risk visualisation.",
+    ],
+    stack: ["Python", "NumPy", "Monte Carlo", "pytest", "Tkinter"],
+    featured: true,
+  },
+  {
+    slug: "cpp-limit-order-book",
+    title: "C++ Limit Order Book with Latency Instrumentation",
+    thesis:
+      "A C++17 matching engine instrumented for tail latency and slippage.",
+    period: "Sep 2026 – Present",
+    category: "Quant",
+    problem:
+      "Order book simulators typically model matching logic but ignore the timing behaviour that determines real execution quality. Without instrumentation, latency and order expiration stay invisible until they cost money.",
+    approach: [
+      "Developed a C++17 limit order book simulator with price-time matching, order expiration and configurable execution delays.",
+      "Instrumented the execution path to record per-order timing across the matching lifecycle.",
+      "Enabled latency-aware strategy evaluation by instrumenting P99 and P99.9 execution latency, slippage and cancellations, exported as structured CSV logs.",
+    ],
+    outcome:
+      "Produces a post-trade dataset that makes tail latency and slippage directly measurable rather than inferred.",
+    stack: ["C++17", "CMake", "Market Microstructure", "Latency Analysis"],
   },
   {
     slug: "federated-whisper-aggregation",
@@ -106,13 +175,12 @@ export const projects: Project[] = [
     outcome:
       "A reproducible aggregation and evaluation stack that compares strategies under zero data sharing.",
     stack: ["Python", "Flower", "PyTorch", "HuggingFace", "Whisper"],
-    featured: true,
   },
   {
     slug: "moe-compression",
     title: "MoE Compression of LLM Weights",
     thesis:
-      "Post-training compression of Mixture-of-Experts checkpoints, benchmarked for semantic drift rather than size alone.",
+      "Post-training compression of Mixture-of-Experts checkpoints, benchmarked for semantic drift as well as size.",
     period: "Apr 2025 – Jun 2025",
     category: "ML",
     problem:
@@ -126,54 +194,12 @@ export const projects: Project[] = [
     outcome:
       "Roughly 42 percent on-disk reduction at a measured output cosine similarity of about 0.71 against the original model.",
     stack: ["PyTorch", "Quantization", "SVD", "Model Compression"],
-    featured: true,
-  },
-  {
-    slug: "portfolio-optimization-engine",
-    title: "Portfolio Optimization Engine",
-    thesis:
-      "A multi-asset risk and simulation engine built to production shape, not notebook shape.",
-    period: "Nov 2024 – Jan 2025",
-    category: "Quant",
-    problem:
-      "Portfolio analytics written in notebooks rarely survives reuse. The calculations are sound but untested, uncached, and impossible to drive from anything but the notebook itself.",
-    approach: [
-      "Architected a modular Python engine with multi-asset ingestion across equities, indices, forex, and crypto via yfinance, with joblib-backed caching.",
-      "Implemented risk and performance metrics including Sharpe ratio, VaR and CVaR at 95 percent, maximum drawdown, and Omega ratio.",
-      "Developed a Monte Carlo framework using a multivariate normal with covariance fallback to model portfolio path distributions.",
-      "Structured the codebase into separated source, simulation, calculation, and visualisation layers with pytest coverage across metrics and data pipelines.",
-      "Designed a Tkinter GUI for interactive fetching, simulation, and risk visualisation.",
-    ],
-    stack: ["Python", "NumPy", "Monte Carlo", "pytest", "Tkinter"],
-    featured: true,
-  },
-  {
-    slug: "ansible-infrastructure-automation",
-    title: "Infrastructure Automation with Ansible",
-    thesis:
-      "Turning a manually provisioned high-availability stack into repeatable infrastructure as code.",
-    period: "Jun 2026 – Jul 2026",
-    category: "Systems",
-    association: "InterSystems",
-    contributors: "With Bryan and Aditya",
-    problem:
-      "Manual provisioning of a load-balanced stack with redundant databases is slow to reproduce and easy to drift. Recovery depends on whoever configured it last.",
-    approach: [
-      "Automated provisioning and management of a high-availability, load-balanced infrastructure stack with redundant databases.",
-      "Replaced manual server setup with declarative, repeatable Ansible playbooks.",
-    ],
-    stack: ["Ansible", "Python", "Infrastructure as Code", "High Availability"],
   },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
 
-export const projectCategories: ProjectCategory[] = [
-  "Research",
-  "Systems",
-  "Quant",
-  "ML",
-];
+export const otherProjects = projects.filter((project) => !project.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

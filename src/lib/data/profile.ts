@@ -1,120 +1,14 @@
-export const topSkills = ["Python", "C++", "SQL"] as const;
-
 export const skillGroups = [
+  { title: "Languages", items: ["C++", "Python", "Julia", "SQL", "TypeScript"] },
   {
-    title: "Languages, proficient",
-    items: ["Python", "C++", "SQL", "Bash"],
+    title: "Data and ML",
+    items: ["NumPy", "Pandas", "scikit-learn", "PyTorch", "ClickHouse", "PostgreSQL"],
   },
   {
-    title: "Languages, familiar",
-    items: ["Julia", "TypeScript and JavaScript", "Java", "ObjectScript"],
-  },
-  {
-    title: "Machine learning and data",
-    items: [
-      "NumPy",
-      "Pandas",
-      "scikit-learn",
-      "OpenCV",
-      "ClickHouse",
-      "PostgreSQL",
-    ],
-  },
-  {
-    title: "Frameworks and tools",
-    items: [
-      "Django",
-      "FastAPI",
-      "React",
-      "Streamlit",
-      "Ansible",
-      "HAProxy",
-      "Docker",
-      "Git",
-    ],
+    title: "Infrastructure",
+    items: ["Ansible", "HAProxy", "Docker", "CMake", "FastAPI", "Django"],
   },
 ] as const;
-
-export const languages = [
-  { name: "English", level: "Native and Bilingual" },
-  { name: "Spanish", level: "Elementary" },
-] as const;
-
-export type Certification = {
-  name: string;
-  issuer: string;
-  date: string;
-};
-
-/** Reverse chronological. */
-export const certifications: Certification[] = [
-  {
-    name: "Graduate Certificate in High Frequency Trading (Software Engineering)",
-    issuer: "LSIB London School of International Business",
-    date: "Jul 2026",
-  },
-  { name: "Federated Learning", issuer: "DeepLearning.AI", date: "Feb 2025" },
-  {
-    name: "Web3 and Blockchain Transformations in Global Supply Chains",
-    issuer: "INSEAD",
-    date: "Jan 2024",
-  },
-  {
-    name: "QC101 Quantum Computing and Intro to Quantum Machine Learning",
-    issuer: "Udemy",
-    date: "Dec 2023",
-  },
-  { name: "Systems Engineering", issuer: "Coursera", date: "Nov 2023" },
-  { name: "Measuring Stock Liquidity", issuer: "Coursera", date: "Nov 2023" },
-  {
-    name: "Portfolio Optimization using Markowitz Model",
-    issuer: "Coursera",
-    date: "Aug 2023",
-  },
-  { name: "Seeking Investment Alpha", issuer: "Coursera", date: "Aug 2023" },
-  {
-    name: "Create Technical Stock Charts Using R and Quantmod",
-    issuer: "Coursera",
-    date: "Aug 2023",
-  },
-  {
-    name: "Analyze Apple's Stock and Financials with Bloomberg Terminal",
-    issuer: "Coursera",
-    date: "Aug 2023",
-  },
-  { name: "App Building Onramp", issuer: "MathWorks", date: "Aug 2023" },
-  { name: "MATLAB Onramp", issuer: "MathWorks", date: "Aug 2023" },
-  {
-    name: "Introduction to Generative AI",
-    issuer: "Google Cloud Training Online",
-    date: "Jul 2023",
-  },
-  {
-    name: "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
-    issuer: "DeepLearning.AI",
-    date: "Jun 2023",
-  },
-  {
-    name: "Neural Networks and Deep Learning",
-    issuer: "DeepLearning.AI",
-    date: "Apr 2023",
-  },
-  {
-    name: "Semiconductors for Beginners",
-    issuer: "National University of Singapore",
-    date: "Mar 2023",
-  },
-  {
-    name: "Machine Learning Specialization",
-    issuer: "Stanford Online",
-    date: "Feb 2023",
-  },
-  {
-    name: "Circuits for Beginners",
-    issuer: "National University of Singapore",
-    date: "Sep 2022",
-  },
-];
 
 export type Honor = {
   name: string;
@@ -130,14 +24,12 @@ export const honors: Honor[] = [
     name: "2nd Place, IMC Tech Race",
     issuer: "IMC Trading",
     date: "Sep 2026",
-    association: "Nanyang Technological University Singapore",
     detail: "Solved all 100 problems, ranked 2nd on completion time.",
   },
   {
     name: "1st Place, NTU InnovateX Hackathon 2026",
     issuer: "NTU Centre in Computational Technologies for Finance (CCTF) and SNZ",
     date: "Aug 2026",
-    association: "Nanyang Technological University Singapore",
     detail: "Winning team on the Payments and Financial Infrastructure track.",
   },
   {
@@ -158,21 +50,6 @@ export const honors: Honor[] = [
     date: "Feb 2026",
     detail: "Invite only.",
   },
-  {
-    name: "Y Combinator AI Startup School",
-    issuer: "Y Combinator",
-    date: "Jun 2025",
-  },
-  {
-    name: "Academic Merit Certificate",
-    date: "May 2022",
-    association: "International Baccalaureate",
-  },
-  {
-    name: "Extended Essay Exhibition Certificate of Recognition",
-    date: "Dec 2021",
-    association: "International Baccalaureate",
-  },
 ];
 
 export type Organization = {
@@ -188,31 +65,27 @@ export type Organization = {
 /** Student organisations and leadership roles within NTU. */
 export const organizations: Organization[] = [
   {
+    name: "Singapore-MIT Alliance for Research and Technology",
+    role: "Visiting Student",
+    period: "Oct 2026 – Present",
+    detail: "Selected to conduct research under Prof. Rajeev Ram, MIT EECS.",
+  },
+  {
     name: "Nanyang FinTech Catalyst",
     role: "FinTech Research Head and Quant Finance Associate",
     period: "Aug 2026 – Present",
-    association: "Nanyang Technological University Singapore",
-  },
-  {
-    name: "Singapore-MIT Alliance for Research and Technology",
-    role: "Visiting Student",
-    period: "Oct 2026 – Nov 2026",
-    detail: "Selected to conduct research under Prof. Rajeev Ram, MIT EECS.",
   },
   {
     name: "IEEE NTU",
     role: "Director of Technology",
     period: "Aug 2025 – May 2026",
-    association: "Nanyang Technological University Singapore",
   },
   {
-    name: "Innovation Lab at NTU College of Computing and Data Science",
+    name: "Innovation Lab, NTU College of Computing and Data Science",
     role: "Mentor",
     period: "Aug 2025 – May 2026",
-    association: "Nanyang Technological University Singapore",
   },
 ];
-
 
 export type Recommendation = {
   quote: string;

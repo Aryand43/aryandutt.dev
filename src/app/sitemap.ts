@@ -16,10 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     {
-      url: `${siteConfig.url}/resume`,
+      url: `${siteConfig.url}/contact`,
       lastModified: now,
       changeFrequency: "yearly" as const,
-      priority: 0.6,
+      priority: 0.5,
     },
     ...projects.map((project) => ({
       url: `${siteConfig.url}/work/${project.slug}`,
