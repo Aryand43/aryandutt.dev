@@ -33,12 +33,6 @@ export const honors: Honor[] = [
     detail: "Winning team on the Payments and Financial Infrastructure track.",
   },
   {
-    name: "Goldman Sachs APAC Quant Strats Insight Day",
-    issuer: "Goldman Sachs",
-    date: "Jul 2026",
-    detail: "Selected attendee, invite only.",
-  },
-  {
     name: "Finalist, USAII Global AI Hackathon 2026",
     issuer: "United States Artificial Intelligence Institute (USAII)",
     date: "Jun 2026",
