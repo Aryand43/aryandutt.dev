@@ -40,7 +40,8 @@ export default function HomePage() {
   const roles = experience.filter((role) => role.featured);
 
   return (
-    <div className="mx-auto max-w-5xl px-6">
+    // Clipped sideways so the globe's bleed never adds horizontal scroll on phones.
+    <div className="mx-auto max-w-5xl overflow-x-clip px-6">
       {/* ---------------------------------------------- Hero */}
       <section className="grid items-center gap-10 pt-16 pb-8 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <div>

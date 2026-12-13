@@ -222,12 +222,21 @@
 }
 
 /*
- * OrbitControls sets `touch-action: none` inline on its canvas, which would
- * swallow vertical page scroll on a phone, where the globe is a full-width
- * square. `!important` is what it takes to outrank a third-party inline style.
- * `pan-y` keeps vertical gestures with the browser and leaves horizontal drags
- * — the axis the globe spins on — to the controls.
+ * OrbitControls sets `touch-action: none` inline on the element it attaches
+ * to, which would swallow vertical page scroll on a phone, where the globe is a
+ * full-width square. `!important` is what it takes to outrank a third-party
+ * inline style. `pan-y` keeps vertical gestures with the browser and leaves
+ * horizontal drags, the axis the globe spins on, to the controls.
  */
-.globe-canvas canvas {
+.globe-hit {
   touch-action: pan-y !important;
+}
+
+/*
+ * The globe's canvas is larger than its layout box. This fades it to nothing in
+ * a circle, so sparks and debris dissolve instead of being cut off at a square
+ * frame. The globe itself ends at about two thirds of the radius.
+ */
+.globe-bleed {
+  mask-image: radial-gradient(closest-side, black 70%, transparent 97%);
 }

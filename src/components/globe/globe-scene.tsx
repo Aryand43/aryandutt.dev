@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import * as THREE from "three";
-import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
+import {
+  Canvas,
+  events as createPointerEvents,
+  useFrame,
+  type ThreeEvent,
+} from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 
 import {
@@ -31,15 +36,49 @@ import { LAND_POINTS } from "./land-points";
    cannot read CSS custom properties. */
 const COLOR = {
   /** Ocean: a touch lighter than the page so the sphere reads as a body. */
-  ocean: "#1b2027",
+  ocean: "#242b35",
   /** Land dots: warm off-white, the brightest thing on the sphere. */
-  land: "#c8cdd4",
-  graticule: "#2b2f36",
+  land: "#eef1f5",
+  graticule: "#3a4049",
   accent: "#5cc8f0",
   node: "#a9e6fb",
 } as const;
 
 const ARC_SEGMENTS = 64;
+
+/*
+ * The canvas is drawn larger than the globe's layout box (see the bleed wrapper
+ * at the bottom of this file) so sparks and scattered dots have room to fade
+ * out instead of being cut off in a square. The field of view is widened by the
+ * same factor, which keeps the globe exactly the size it was: perspective
+ * depends on camera distance, and that has not changed.
+ */
+const BLEED = 1.5;
+const BASE_FOV = 38;
+const HALF_FOV_TAN = Math.tan((BASE_FOV / 2) * (Math.PI / 180));
+const CAMERA_FOV = (2 * Math.atan(HALF_FOV_TAN * BLEED) * 180) / Math.PI;
+
+/**
+ * Pointer events are taken from the globe's own square, not from the oversized
+ * canvas, so the bleed never blocks clicks on the page around it. The pointer
+ * is therefore mapped against the canvas rectangle by hand.
+ */
+function eventManager(store: Parameters<typeof createPointerEvents>[0]) {
+  return {
+    ...createPointerEvents(store),
+    compute(
+      event: { clientX: number; clientY: number },
+      state: ReturnType<typeof store.getState>,
+    ) {
+      const rect = state.gl.domElement.getBoundingClientRect();
+      state.pointer.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1,
+      );
+      state.raycaster.setFromCamera(state.pointer, state.camera);
+    },
+  };
+}
 
 /** Impacts the globe absorbs before it breaks apart. */
 const HITS_TO_DESTROY = 5;
@@ -48,7 +87,7 @@ const REBUILD_DELAY = 3.2;
 
 const IMPACT_CONFIG: ImpactConfig = {
   color: COLOR.node,
-  size: 0.03,
+  size: 0.03 / BLEED,
   hit: { count: 90, speed: 1.5, spread: 0.55 },
   big: { count: 420, speed: 2.5, spread: 0.85 },
   flash: { decay: 0.26, intensity: 6, distance: 5 },
@@ -69,7 +108,7 @@ const FIRE_CONFIG: FireConfig = {
   seedCount: 16,
   radius: GLOBE_RADIUS * 0.85,
   speed: 1.1,
-  size: 0.085,
+  size: 0.085 / BLEED,
   life: { min: 0.7, max: 1.5 },
   buoyancy: -0.4,
 };
@@ -157,7 +196,7 @@ function Atmosphere() {
         color={COLOR.accent}
         side={THREE.BackSide}
         transparent
-        opacity={0.085}
+        opacity={0.14}
         blending={THREE.AdditiveBlending}
         depthWrite={false}
       />
@@ -407,8 +446,8 @@ function Globe({
       new LandFx({
         color: COLOR.land,
         glow: COLOR.node,
-        size: 0.0092,
-        opacity: 0.92,
+        size: 0.0104,
+        opacity: 1,
       }),
     [],
   );
@@ -429,11 +468,11 @@ function Globe({
 
     if (animate && !paused?.current) node.rotation.y += delta * 0.055;
 
-    // Matches how three sizes its own points: half the canvas height in
-    // device pixels.
+    // Half the canvas height in device pixels, as three sizes its own points,
+    // divided by the bleed so the dots stay the size they were.
     const amount = fx.update(
       state.clock.elapsedTime,
-      state.size.height * 0.5 * state.viewport.dpr,
+      (state.size.height * 0.5 * state.viewport.dpr) / BLEED,
       animate,
     );
 
@@ -520,6 +559,7 @@ function Globe({
 
 export default function GlobeScene({ animate, onHover, activeId }: SceneProps) {
   const paused = React.useRef(false);
+  const hitArea = React.useRef<HTMLDivElement>(null!);
 
   const bus = React.useMemo(() => new ImpactBus(), []);
   const particles = React.useMemo(
@@ -576,16 +616,16 @@ export default function GlobeScene({ animate, onHover, activeId }: SceneProps) {
   );
 
   return (
-    <Canvas
-      /*
-        Paired with the `globe-canvas canvas` rule in globals.css, which hands
-        vertical page scroll back to the browser. OrbitControls writes
-        `touch-action: none` onto the canvas when it connects: right for a
-        full-screen viewer, wrong for a square hero element that spans the whole
-        width of a phone, where a swipe starting on the globe would stop the
-        page scrolling at all.
-      */
-      className="globe-canvas"
+    /*
+      The globe's layout square. It is the event source: hover, drag and click
+      are read here, and OrbitControls attaches here too. `globe-hit` hands
+      vertical page scroll back to the browser, because OrbitControls writes
+      `touch-action: none` onto whatever it attaches to, and on a phone a swipe
+      starting on the globe would otherwise stop the page scrolling.
+    */
+    <div
+      ref={hitArea}
+      className="globe-hit absolute inset-0"
       onPointerEnter={() => {
         paused.current = true;
       }}
@@ -593,65 +633,67 @@ export default function GlobeScene({ animate, onHover, activeId }: SceneProps) {
         paused.current = false;
         onHover(null);
       }}
-      /*
-        3.2, not closer. The canvas is square, so any distance that overfills
-        the frame crops the sphere on all four sides at once and it stops
-        reading as a sphere: it becomes a rounded blob. Visible height is
-        2*d*tan(19deg), so the sphere (diameter 2) fills 1/(d*0.3443) of it.
-        2.7 fills 108% and crops; 3.0 fills 97% but clips the atmosphere rim,
-        which sits at 1.045x radius. 3.2 fills ~91%, leaving the whole globe
-        and its rim inside the frame.
-
-        The size increase comes from the container instead (22rem to 34rem),
-        which grows the globe without touching its silhouette.
-
-        Radius stays 1, so every coordinate, arc and node in `locations.ts`
-        keeps working untouched.
-      */
-      camera={{ position: [0, 0, 3.2], fov: 38 }}
-      // Cap DPR: past 2x the extra pixels cost far more than they show.
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      style={{ background: "transparent" }}
     >
-      <ambientLight intensity={0.6} />
-      <PausedContext.Provider value={paused}>
-        <Globe
-          animate={animate}
-          onHover={onHover}
-          activeId={activeId}
-          hits={hits}
-          destroyed={destroyed}
-          onImpact={handleImpact}
-        />
-      </PausedContext.Provider>
+      {/* The oversized, edge-faded canvas. It takes no pointer events itself. */}
+      <div className="globe-bleed pointer-events-none absolute -inset-1/4">
+        <Canvas
+          eventSource={hitArea}
+          events={eventManager}
+          /*
+            Distance 3.2, not closer: any nearer and the sphere crops its own
+            rim. Radius stays 1, so every coordinate, arc and node in
+            `locations.ts` keeps working untouched.
+          */
+          camera={{ position: [0, 0, 3.2], fov: CAMERA_FOV }}
+          // Cap DPR: past 2x the extra pixels cost far more than they show.
+          dpr={[1, 2]}
+          gl={{
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+          }}
+          style={{ background: "transparent" }}
+        >
+          <ambientLight intensity={0.85} />
+          <PausedContext.Provider value={paused}>
+            <Globe
+              animate={animate}
+              onHover={onHover}
+              activeId={activeId}
+              hits={hits}
+              destroyed={destroyed}
+              onImpact={handleImpact}
+            />
+          </PausedContext.Provider>
 
-      <DebrisBurst
-        active={destroyed}
-        resetKey={cycle}
-        animate={animate}
-        config={DEBRIS_CONFIG}
-      />
-      <FireBurst
-        bus={bus}
-        animate={animate}
-        config={FIRE_CONFIG}
-        resetKey={cycle}
-      />
-      <ImpactEffects
-        bus={bus}
-        particles={particles}
-        animate={animate}
-        config={IMPACT_CONFIG}
-      />
+          <DebrisBurst
+            active={destroyed}
+            resetKey={cycle}
+            animate={animate}
+            config={DEBRIS_CONFIG}
+          />
+          <FireBurst
+            bus={bus}
+            animate={animate}
+            config={FIRE_CONFIG}
+            resetKey={cycle}
+          />
+          <ImpactEffects
+            bus={bus}
+            particles={particles}
+            animate={animate}
+            config={IMPACT_CONFIG}
+          />
 
-      <OrbitControls
-        enableZoom={false}
-        enablePan={false}
-        rotateSpeed={0.4}
-        enableDamping
-        dampingFactor={0.08}
-      />
-    </Canvas>
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            rotateSpeed={0.4}
+            enableDamping
+            dampingFactor={0.08}
+          />
+        </Canvas>
+      </div>
+    </div>
   );
 }

@@ -60,7 +60,7 @@ const VERTEX = /* glsl */ `
     vec3 p =
       position +
       normal * lift +
-      direction * uBreak * (0.1 + 0.6 * seed) +
+      direction * uBreak * (0.12 + 0.8 * seed) +
       scatter * uBreak * 0.05 * sin(uTime * 0.9 + seed * 6.2832);
 
     float twist = uBreak * (0.7 + 1.8 * seed2);
@@ -76,9 +76,9 @@ const VERTEX = /* glsl */ `
 
     vGlow = clamp(glow, 0.0, 1.0);
 
-    // Fade in a circle toward the edge of the canvas, so escaping dots
-    // dissolve into a round cloud instead of filling out the square frame.
-    vFade = 1.0 - smoothstep(0.62, 0.98, length(gl_Position.xy / gl_Position.w));
+    // Fade in a circle well before the edge of the canvas, so escaping dots
+    // dissolve into a round cloud. The globe's own rim sits at about 0.64.
+    vFade = 1.0 - smoothstep(0.7, 0.97, length(gl_Position.xy / gl_Position.w));
   }
 `;
 
