@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 
-import { DebrisBurst, type DebrisConfig } from "@/components/effects/debris-burst";
+import {
+  DebrisBurst,
+  type DebrisConfig,
+} from "@/components/effects/debris-burst";
 import { FireBurst, type FireConfig } from "@/components/effects/fire-burst";
 import { ImpactBus } from "@/components/effects/impact-bus";
 import {
@@ -21,6 +24,7 @@ import {
   type GlobeLocation,
 } from "@/lib/data/locations";
 import { GLOBE_RADIUS, buildArc, latLngToVector3 } from "./geo";
+import { LandFx } from "./land-fx";
 import { LAND_POINTS } from "./land-points";
 
 /* Palette mirrors the site tokens. Kept as literals because WebGL materials
@@ -40,7 +44,7 @@ const ARC_SEGMENTS = 64;
 /** Impacts the globe absorbs before it breaks apart. */
 const HITS_TO_DESTROY = 5;
 /** Seconds the globe stays broken before reassembling itself. */
-const REBUILD_DELAY = 2.8;
+const REBUILD_DELAY = 3.2;
 
 const IMPACT_CONFIG: ImpactConfig = {
   color: COLOR.node,
@@ -92,8 +96,9 @@ type SceneProps = {
  * from the cursor as you reach for it is the fastest way to make an
  * interactive globe feel broken.
  */
-const PausedContext = React.createContext<React.RefObject<boolean> | null>(null);
-
+const PausedContext = React.createContext<React.RefObject<boolean> | null>(
+  null,
+);
 
 /**
  * Continents, drawn as a dot matrix.
@@ -102,8 +107,11 @@ const PausedContext = React.createContext<React.RefObject<boolean> | null>(null)
  * and shipped as quantised integers, so the browser only converts degrees to
  * vectors once. No texture is fetched and no political borders are drawn: the
  * landmass silhouette alone carries the recognition.
+ *
+ * The material comes from LandFx, which moves the dots in the vertex shader:
+ * they ripple under an impact, scatter when the globe breaks, and spiral home.
  */
-function LandPoints() {
+function LandPoints({ fx }: { fx: LandFx }) {
   const geometry = React.useMemo(() => {
     const count = LAND_POINTS.length / 2;
     const positions = new Float32Array(count * 3);
@@ -130,16 +138,9 @@ function LandPoints() {
   React.useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
-    <points geometry={geometry}>
-      <pointsMaterial
-        size={0.0092}
-        color={COLOR.land}
-        sizeAttenuation
-        transparent
-        opacity={0.92}
-        depthWrite={false}
-      />
-    </points>
+    // Never culled: the dots travel well outside the geometry's resting bounds
+    // while the globe is broken.
+    <points geometry={geometry} material={fx.material} frustumCulled={false} />
   );
 }
 
@@ -295,7 +296,13 @@ function LocationNode({
 }
 
 /** A single dot travelling the arc, used to imply direction of work. */
-function Pulse({ curve, offset }: { curve: THREE.CatmullRomCurve3; offset: number }) {
+function Pulse({
+  curve,
+  offset,
+}: {
+  curve: THREE.CatmullRomCurve3;
+  offset: number;
+}) {
   const ref = React.useRef<THREE.Mesh>(null);
   const target = React.useMemo(() => new THREE.Vector3(), []);
 
@@ -390,18 +397,58 @@ function Globe({
   onImpact: (event: ThreeEvent<MouseEvent>) => void;
 }) {
   const group = React.useRef<THREE.Group>(null);
+  const core = React.useRef<THREE.Group>(null);
+  const details = React.useRef<THREE.Group>(null);
   const paused = React.useContext(PausedContext);
   const shake = React.useRef(0);
+
+  const fx = React.useMemo(
+    () =>
+      new LandFx({
+        color: COLOR.land,
+        glow: COLOR.node,
+        size: 0.0092,
+        opacity: 0.92,
+      }),
+    [],
+  );
+
+  React.useEffect(() => () => fx.dispose(), [fx]);
 
   React.useEffect(() => {
     if (hits > 0) shake.current = 1;
   }, [hits]);
+
+  React.useEffect(() => {
+    fx.setBroken(destroyed);
+  }, [destroyed, fx]);
 
   useFrame((state, delta) => {
     const node = group.current;
     if (!node) return;
 
     if (animate && !paused?.current) node.rotation.y += delta * 0.055;
+
+    // Matches how three sizes its own points: half the canvas height in
+    // device pixels.
+    const amount = fx.update(
+      state.clock.elapsedTime,
+      state.size.height * 0.5 * state.viewport.dpr,
+      animate,
+    );
+
+    /*
+     * While the dots are away the solid parts step aside. The ocean shrinks to
+     * nothing rather than fading, so it keeps writing depth and still hides
+     * far-side dots for as long as any of it is left; arcs, nodes and rings
+     * return only once the dots have landed.
+     */
+    if (core.current) {
+      const shrink = Math.min(1, amount * 1.6);
+      core.current.scale.setScalar(Math.max(0.0001, 1 - shrink * shrink));
+      core.current.visible = amount < 0.62;
+    }
+    if (details.current) details.current.visible = amount < 0.02;
 
     // Impact recoil, decaying back to rest. Kept small: this is a hero
     // element, not a toy, and a big shake would read as broken layout.
@@ -417,50 +464,61 @@ function Globe({
     }
   });
 
-  // Sphere, arcs and nodes leave together on the final hit; the burst and the
-  // debris cover the cut.
-  if (destroyed) return null;
+  const handleImpact = (event: ThreeEvent<MouseEvent>) => {
+    // No strikes while the globe is apart or still reassembling.
+    if (!group.current || fx.amount > 0.05) {
+      event.stopPropagation();
+      return;
+    }
+
+    // The ripple is computed in the globe's own space, so it stays pinned to
+    // the surface as the globe turns.
+    fx.hit(group.current.worldToLocal(event.point.clone()).normalize());
+    onImpact(event);
+  };
 
   return (
     <group ref={group} rotation={[0.32, -1.15, 0.12]}>
-      <Ocean onImpact={onImpact} />
-      <LandPoints />
-      <Graticule />
-      <Atmosphere />
+      <group ref={core}>
+        <Ocean onImpact={handleImpact} />
+      </group>
 
-      {connections.map((connection) => (
-        <Arc
-          key={connection.id}
-          from={getLocation(connection.from).coordinates}
-          to={getLocation(connection.to).coordinates}
-          style={connection.style}
-          animate={animate}
-          dimmed={
-            activeId !== null &&
-            activeId !== connection.from &&
-            activeId !== connection.to
-          }
-        />
-      ))}
+      <LandPoints fx={fx} />
 
-      {locations.map((location) => (
-        <LocationNode
-          key={location.id}
-          location={location}
-          active={activeId === location.id}
-          animate={animate}
-          onHover={onHover}
-        />
-      ))}
+      <group ref={details}>
+        <Graticule />
+        <Atmosphere />
+
+        {connections.map((connection) => (
+          <Arc
+            key={connection.id}
+            from={getLocation(connection.from).coordinates}
+            to={getLocation(connection.to).coordinates}
+            style={connection.style}
+            animate={animate}
+            dimmed={
+              activeId !== null &&
+              activeId !== connection.from &&
+              activeId !== connection.to
+            }
+          />
+        ))}
+
+        {locations.map((location) => (
+          <LocationNode
+            key={location.id}
+            location={location}
+            active={activeId === location.id}
+            animate={animate}
+            onHover={onHover}
+          />
+        ))}
+      </group>
     </group>
   );
 }
 
-export default function GlobeScene({
-  animate,
-  onHover,
-  activeId,
-}: SceneProps) {
+export default function GlobeScene({ animate, onHover, activeId }: SceneProps) {
   const paused = React.useRef(false);
 
   const bus = React.useMemo(() => new ImpactBus(), []);
@@ -481,8 +539,8 @@ export default function GlobeScene({
 
   /*
    * Auto-rebuild. The globe is the hero's centrepiece, so it cannot stay
-   * broken: it reassembles itself a beat after the burst clears, with no
-   * control for the visitor to find or miss.
+   * broken: after the dots have drifted for a beat they spiral back and the
+   * globe reassembles itself, with no control for the visitor to find or miss.
    */
   React.useEffect(() => {
     if (!destroyed) return;
