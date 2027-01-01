@@ -7,7 +7,7 @@ import { resumeRequestHref, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${siteConfig.name} by email or on LinkedIn. Résumé available on request.`,
+  description: `Contact ${siteConfig.name} by email, LinkedIn or Google Scholar. Résumé available on request.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -42,6 +42,20 @@ export default function ContactPage() {
               className="text-lg font-medium transition-colors hover:text-accent"
             >
               linkedin.com/in/aryan-dutt-
+            </a>
+          </dd>
+        </div>
+
+        <div className="grid gap-x-8 gap-y-3 border-b border-line-soft py-7 sm:grid-cols-[10rem_1fr]">
+          <dt className="label sm:pt-1.5">Scholar</dt>
+          <dd>
+            <a
+              href={siteConfig.links.scholar}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-lg font-medium transition-colors hover:text-accent"
+            >
+              Google Scholar
             </a>
           </dd>
         </div>

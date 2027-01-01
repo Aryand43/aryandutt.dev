@@ -116,3 +116,13 @@ export const recommendations: Recommendation[] = [
     date: "Sep 2025",
   },
 ];
+export const publications = [
+  {
+    title:
+      "On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm",
+    authors: "A. Dutt, A. K. Pradhan, R. Mao, A. Chattopadhyay",
+    venue: "arXiv preprint arXiv:2607.18295",
+    year: "2026",
+    href: "https://arxiv.org/abs/2607.18295",
+  },
+];

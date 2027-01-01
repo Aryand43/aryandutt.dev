@@ -11,6 +11,7 @@ export const siteConfig = {
   email: "aryan.dutt.dev@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/aryan-dutt-/",
+    scholar: "https://scholar.google.com/citations?user=AHbyWqQAAAAJ",
   },
 } as const;
 

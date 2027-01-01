@@ -6,6 +6,7 @@ import { education } from "@/lib/data/experience";
 import {
   honors,
   organizations,
+  publications,
   recommendations,
   skillGroups,
 } from "@/lib/data/profile";
@@ -47,6 +48,33 @@ export default function AboutPage() {
           I served two years of National Service in the Protective Security
           Command.
         </p>
+      </section>
+
+      <section id="publications" className={SECTION}>
+        <h2 className={HEADING}>Publications</h2>
+        <ul>
+          {publications.map((paper) => (
+            <li key={paper.href}>
+              <Reveal className={ROW}>
+                <div>
+                  <a
+                    href={paper.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="font-medium text-pretty transition-colors hover:text-accent"
+                  >
+                    {paper.title}
+                  </a>
+                  <p className="mt-0.5 text-sm text-ink-muted">
+                    {paper.authors}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-faint">{paper.venue}</p>
+                </div>
+                <p className="label pt-1 sm:text-right">{paper.year}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="honors" className={SECTION}>

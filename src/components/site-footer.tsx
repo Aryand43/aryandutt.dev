@@ -23,6 +23,14 @@ export function SiteFooter() {
           >
             LinkedIn
           </a>
+          <a
+            href={siteConfig.links.scholar}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={LINK}
+          >
+            Scholar
+          </a>
           <a href={resumeRequestHref} className={LINK}>
             Résumé on request
           </a>

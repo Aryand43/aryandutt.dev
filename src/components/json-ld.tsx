@@ -30,7 +30,7 @@ export function JsonLd() {
       "Scientific machine learning",
       "Data infrastructure",
     ],
-    sameAs: [siteConfig.links.linkedin],
+    sameAs: [siteConfig.links.linkedin, siteConfig.links.scholar],
   };
 
   const website = {
