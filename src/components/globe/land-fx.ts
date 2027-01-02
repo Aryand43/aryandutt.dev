@@ -6,6 +6,9 @@ const MAX_HITS = 4;
 /** Seconds for the dots to fly apart, and to spiral back. */
 const BREAK_DURATION = 1.2;
 const RETURN_DURATION = 1.8;
+/** The first assembly, on load, is slower so it can be watched. */
+const INTRO_DURATION = 2.6;
+const INTRO_DELAY = 0.35;
 
 const VERTEX = /* glsl */ `
   uniform float uTime;
@@ -14,8 +17,11 @@ const VERTEX = /* glsl */ `
   uniform float uBreak;
   uniform vec3 uHitDir[${MAX_HITS}];
   uniform float uHitTime[${MAX_HITS}];
+  uniform vec3 uHoverDir;
+  uniform float uHover;
 
   varying float vGlow;
+  varying float vHover;
   varying float vFade;
 
   float hash(vec3 p) {
@@ -54,6 +60,13 @@ const VERTEX = /* glsl */ `
       glow += ring + blast;
     }
 
+    // Pointer: dots under the cursor rise a little and take the accent, so the
+    // surface answers the hand before anything is clicked.
+    float hoverAngle = acos(clamp(dot(normal, uHoverDir), -1.0, 1.0));
+    float hover =
+      smoothstep(0.5, 0.0, hoverAngle) * uHover * (1.0 - min(1.0, uBreak * 8.0));
+    lift += hover * 0.07 * (0.4 + seed);
+
     // Break-up: every dot leaves along its own direction, drifts, and the whole
     // cloud twists about the axis so the return reads as a spiral.
     vec3 direction = normalize(normal + scatter * 0.7);
@@ -71,10 +84,12 @@ const VERTEX = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
-    float size = uSize * (1.0 + min(glow, 1.5) * 1.6 + uBreak * 1.3);
+    float size =
+      uSize * (1.0 + min(glow, 1.5) * 1.6 + hover * 1.25 + uBreak * 1.3);
     gl_PointSize = min(size * uScale / -mvPosition.z, 14.0);
 
     vGlow = clamp(glow, 0.0, 1.0);
+    vHover = hover;
 
     // Fade in a circle well before the edge of the canvas, so escaping dots
     // dissolve into a round cloud. The globe's own rim sits at about 0.64.
@@ -87,11 +102,15 @@ const FRAGMENT = /* glsl */ `
   uniform vec3 uGlowColor;
   uniform float uOpacity;
 
+  uniform vec3 uHoverColor;
+
   varying float vGlow;
+  varying float vHover;
   varying float vFade;
 
   void main() {
     vec3 color = mix(uColor, uGlowColor, vGlow);
+    color = mix(color, uHoverColor, min(1.0, vHover * 1.1));
     gl_FragColor = vec4(color, uOpacity * vFade);
 
     #include <tonemapping_fragment>
@@ -114,19 +133,28 @@ const easeInOutCubic = (t: number) =>
 export class LandFx {
   readonly material: THREE.ShaderMaterial;
 
-  /** 0 when the globe is whole, 1 when the dots are fully scattered. */
-  amount = 0;
+  /**
+   * 0 when the globe is whole, 1 when the dots are fully scattered. It starts
+   * scattered: the globe's entrance is the dots gathering into continents.
+   */
+  amount = 1;
 
   private now = 0;
   private nextHit = 0;
   private target = 0;
-  private from = 0;
-  private start = 0;
+  private from = 1;
+  private start = -1;
+  private intro = true;
   private pending: number | null = null;
+  private hoverTarget = 0;
+  private hoverAmount = 0;
+  private hoverGoal = new THREE.Vector3(0, 1, 0);
 
   constructor(options: {
     color: string;
     glow: string;
+    /** Colour the dots under the pointer lean toward. */
+    hover: string;
     size: number;
     opacity: number;
   }) {
@@ -150,6 +178,9 @@ export class LandFx {
           ),
         },
         uHitTime: { value: Array.from({ length: MAX_HITS }, () => -1000) },
+        uHoverDir: { value: new THREE.Vector3(0, 1, 0) },
+        uHover: { value: 0 },
+        uHoverColor: { value: new THREE.Color(options.hover) },
       },
     });
   }
@@ -165,6 +196,28 @@ export class LandFx {
     this.nextHit = (slot + 1) % MAX_HITS;
   }
 
+  /**
+   * Point the hover glow at a spot on the surface, or pass null to let it fade.
+   * `direction` is a unit vector in the globe's own space.
+   */
+  hover(direction: THREE.Vector3 | null) {
+    if (!direction) {
+      this.hoverTarget = 0;
+      return;
+    }
+
+    // Coming from nothing, start at the pointer instead of sweeping across the
+    // globe from wherever the glow last was.
+    if (this.hoverAmount < 0.02) {
+      (this.material.uniforms.uHoverDir!.value as THREE.Vector3).copy(
+        direction,
+      );
+    }
+
+    this.hoverGoal.copy(direction);
+    this.hoverTarget = 1;
+  }
+
   /** Ask for the dots to scatter (true) or to come home (false). */
   setBroken(broken: boolean) {
     this.pending = broken ? 1 : 0;
@@ -175,9 +228,23 @@ export class LandFx {
    * `animate` false snaps straight to the end state for reduced motion.
    */
   update(now: number, scale: number, animate: boolean) {
+    const delta = Math.min(0.1, Math.max(0, now - this.now));
     this.now = now;
 
+    // The glow trails the pointer slightly and fades in and out, both eased at
+    // a rate that does not depend on frame rate.
+    const hoverDir = this.material.uniforms.uHoverDir!.value as THREE.Vector3;
+    hoverDir.lerp(this.hoverGoal, 1 - Math.exp(-delta * 14)).normalize();
+    this.hoverAmount = animate
+      ? this.hoverAmount +
+        (this.hoverTarget - this.hoverAmount) * (1 - Math.exp(-delta * 7))
+      : 0;
+    this.material.uniforms.uHover!.value = this.hoverAmount;
+
+    if (this.start < 0) this.start = now + INTRO_DELAY;
+
     if (this.pending !== null && this.pending !== this.target) {
+      this.intro = false;
       this.target = this.pending;
       this.from = this.amount;
       this.start = now;
@@ -188,8 +255,12 @@ export class LandFx {
       this.amount = this.target;
     } else if (this.amount !== this.target) {
       const breaking = this.target === 1;
-      const duration = breaking ? BREAK_DURATION : RETURN_DURATION;
-      const t = Math.min(1, (now - this.start) / duration);
+      const duration = breaking
+        ? BREAK_DURATION
+        : this.intro
+          ? INTRO_DURATION
+          : RETURN_DURATION;
+      const t = Math.min(1, Math.max(0, (now - this.start) / duration));
       const eased = breaking ? easeOutCubic(t) : easeInOutCubic(t);
       this.amount = this.from + (this.target - this.from) * eased;
     }

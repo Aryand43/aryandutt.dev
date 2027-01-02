@@ -47,6 +47,26 @@ const COLOR = {
 const ARC_SEGMENTS = 64;
 
 /*
+ * Opening sequence. Once the globe is on screen the home node appears, each arc
+ * draws itself outward from it in turn, and the far node lands as its arc
+ * arrives. The same sequence replays after the globe reassembles.
+ */
+const ARC_DRAW = 1.15;
+const ARC_FIRST = 0.35;
+const ARC_STAGGER = 0.4;
+const NODE_POP = 0.55;
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+/** Overshoots slightly, so a node lands with a small bounce. */
+const easeOutBack = (t: number) =>
+  1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2;
+
+/** Clock time at which the current opening sequence started. */
+type Reveal = React.RefObject<number>;
+
+/*
  * The canvas is drawn larger than the globe's layout box (see the bleed wrapper
  * at the bottom of this file) so sparks and scattered dots have room to fade
  * out instead of being cut off in a square. The field of view is widened by the
@@ -211,13 +231,19 @@ function Atmosphere() {
  */
 function Ocean({
   onImpact,
+  onPoint,
 }: {
   onImpact: (event: ThreeEvent<MouseEvent>) => void;
+  onPoint: (point: THREE.Vector3 | null) => void;
 }) {
   return (
     // Also the impact target: the solid ocean sphere is the only thing worth
     // raycasting against, since dot clouds and thin rings are awkward to hit.
-    <mesh onClick={onImpact}>
+    <mesh
+      onClick={onImpact}
+      onPointerMove={(event) => onPoint(event.point)}
+      onPointerOut={() => onPoint(null)}
+    >
       <sphereGeometry args={[GLOBE_RADIUS * 0.997, 64, 64]} />
       <meshStandardMaterial
         color={COLOR.ocean}
@@ -269,12 +295,17 @@ function LocationNode({
   active,
   animate,
   onHover,
+  reveal,
+  delay,
 }: {
   location: GlobeLocation;
   active: boolean;
   animate: boolean;
   onHover: (location: GlobeLocation | null) => void;
+  reveal: Reveal;
+  delay: number;
 }) {
+  const groupRef = React.useRef<THREE.Group>(null);
   const haloRef = React.useRef<THREE.Mesh>(null);
 
   const position = React.useMemo(
@@ -288,6 +319,14 @@ function LocationNode({
   );
 
   useFrame(({ clock }) => {
+    if (groupRef.current) {
+      const t = animate
+        ? clamp01((clock.elapsedTime - reveal.current - delay) / NODE_POP)
+        : 1;
+      // Never exactly zero: a zero scale cannot be inverted for hit testing.
+      groupRef.current.scale.setScalar(Math.max(0.0001, easeOutBack(t)));
+    }
+
     const halo = haloRef.current;
     if (!halo) return;
 
@@ -304,6 +343,7 @@ function LocationNode({
 
   return (
     <group
+      ref={groupRef}
       position={position}
       onPointerOver={(event) => {
         event.stopPropagation();
@@ -366,13 +406,20 @@ function Arc({
   style,
   animate,
   dimmed,
+  reveal,
+  delay,
 }: {
   from: [number, number];
   to: [number, number];
   style: "solid" | "dashed" | "mixed";
   animate: boolean;
   dimmed: boolean;
+  reveal: Reveal;
+  delay: number;
 }) {
+  const lines = React.useRef<THREE.Group>(null);
+  const pulses = React.useRef<THREE.Group>(null);
+
   const points = React.useMemo(() => {
     const start = latLngToVector3(from[0], from[1]);
     const end = latLngToVector3(to[0], to[1]);
@@ -386,39 +433,112 @@ function Arc({
 
   const opacity = dimmed ? 0.28 : 0.75;
 
+  useFrame(({ clock }) => {
+    const t = animate
+      ? clamp01((clock.elapsedTime - reveal.current - delay) / ARC_DRAW)
+      : 1;
+
+    // Each line is instanced per segment, so drawing the first N instances
+    // draws the arc up to that point without rebuilding any geometry.
+    const count = Math.round(easeInOutCubic(t) * ARC_SEGMENTS);
+    for (const child of lines.current?.children ?? []) {
+      const geometry = (child as THREE.Mesh).geometry as
+        THREE.InstancedBufferGeometry | undefined;
+      if (geometry) geometry.instanceCount = count;
+    }
+
+    if (pulses.current) pulses.current.visible = t >= 1;
+  });
+
   return (
     <group>
-      {/* `mixed` draws both: a solid arc for the on-site half of the role and a
+      <group ref={lines}>
+        {/* `mixed` draws both: a solid arc for the on-site half of the role and a
           dashed overlay for the remote half. */}
-      {(style === "solid" || style === "mixed") && (
-        <Line
-          points={points}
-          color={COLOR.accent}
-          lineWidth={1.1}
-          transparent
-          opacity={style === "mixed" ? opacity * 0.55 : opacity}
-        />
-      )}
+        {(style === "solid" || style === "mixed") && (
+          <Line
+            points={points}
+            color={COLOR.accent}
+            lineWidth={1.1}
+            transparent
+            opacity={style === "mixed" ? opacity * 0.55 : opacity}
+          />
+        )}
 
-      {(style === "dashed" || style === "mixed") && (
-        <Line
-          points={points}
-          color={COLOR.accent}
-          lineWidth={1.4}
-          dashed
-          dashSize={0.035}
-          gapSize={0.03}
-          transparent
-          opacity={opacity}
-        />
-      )}
+        {(style === "dashed" || style === "mixed") && (
+          <Line
+            points={points}
+            color={COLOR.accent}
+            lineWidth={1.4}
+            dashed
+            dashSize={0.035}
+            gapSize={0.03}
+            transparent
+            opacity={opacity}
+          />
+        )}
+      </group>
 
       {animate ? (
-        <>
+        <group ref={pulses} visible={false}>
           <Pulse curve={curve} offset={0} />
           <Pulse curve={curve} offset={0.5} />
-        </>
+        </group>
       ) : null}
+    </group>
+  );
+}
+
+/**
+ * A thin ring of dust circling the globe on a tilted orbit. It passes behind
+ * the sphere and back in front, which gives the scene depth, and it keeps the
+ * hero moving even when the pointer is holding the globe still.
+ */
+function DustRing({ animate }: { animate: boolean }) {
+  const ref = React.useRef<THREE.Points>(null);
+
+  const geometry = React.useMemo(() => {
+    const count = 260;
+    const positions = new Float32Array(count * 3);
+
+    // A fixed pseudo-random sequence, so the ring is the same on every visit.
+    let seed = 7;
+    const random = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+
+    for (let i = 0; i < count; i += 1) {
+      const angle = random() * Math.PI * 2;
+      const radius = GLOBE_RADIUS * (1.17 + random() * 0.15);
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = (random() - 0.5) * 0.035;
+      positions[i * 3 + 2] = Math.sin(angle) * radius;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    return geo;
+  }, []);
+
+  React.useEffect(() => () => geometry.dispose(), [geometry]);
+
+  useFrame((_, delta) => {
+    if (animate && ref.current) ref.current.rotation.y += delta * 0.09;
+  });
+
+  return (
+    <group rotation={[0.42, 0, -0.38]}>
+      <points ref={ref} geometry={geometry}>
+        <pointsMaterial
+          color={COLOR.node}
+          size={0.011}
+          sizeAttenuation
+          transparent
+          opacity={0.55}
+          depthWrite={false}
+        />
+      </points>
     </group>
   );
 }
@@ -440,12 +560,15 @@ function Globe({
   const details = React.useRef<THREE.Group>(null);
   const paused = React.useContext(PausedContext);
   const shake = React.useRef(0);
+  const reveal = React.useRef(Number.POSITIVE_INFINITY);
+  const detailsShown = React.useRef(false);
 
   const fx = React.useMemo(
     () =>
       new LandFx({
         color: COLOR.land,
         glow: COLOR.node,
+        hover: COLOR.accent,
         size: 0.0104,
         opacity: 1,
       }),
@@ -487,7 +610,19 @@ function Globe({
       core.current.scale.setScalar(Math.max(0.0001, 1 - shrink * shrink));
       core.current.visible = amount < 0.62;
     }
-    if (details.current) details.current.visible = amount < 0.02;
+    if (details.current) {
+      const shown = amount < 0.02;
+
+      // Start the opening sequence whenever the details come into view: after
+      // the hero has settled on first load, and again after a reassembly.
+      if (shown && !detailsShown.current) {
+        const first = reveal.current === Number.POSITIVE_INFINITY;
+        reveal.current = state.clock.elapsedTime + (first ? 0.25 : 0.1);
+      }
+
+      detailsShown.current = shown;
+      details.current.visible = shown;
+    }
 
     // Impact recoil, decaying back to rest. Kept small: this is a hero
     // element, not a toy, and a big shake would read as broken layout.
@@ -516,10 +651,19 @@ function Globe({
     onImpact(event);
   };
 
+  const handlePoint = (point: THREE.Vector3 | null) => {
+    if (!group.current || !point) {
+      fx.hover(null);
+      return;
+    }
+
+    fx.hover(group.current.worldToLocal(point.clone()).normalize());
+  };
+
   return (
     <group ref={group} rotation={[0.32, -1.15, 0.12]}>
       <group ref={core}>
-        <Ocean onImpact={handleImpact} />
+        <Ocean onImpact={handleImpact} onPoint={handlePoint} />
       </group>
 
       <LandPoints fx={fx} />
@@ -528,9 +672,11 @@ function Globe({
         <Graticule />
         <Atmosphere />
 
-        {connections.map((connection) => (
+        {connections.map((connection, index) => (
           <Arc
             key={connection.id}
+            reveal={reveal}
+            delay={ARC_FIRST + index * ARC_STAGGER}
             from={getLocation(connection.from).coordinates}
             to={getLocation(connection.to).coordinates}
             style={connection.style}
@@ -543,15 +689,27 @@ function Globe({
           />
         ))}
 
-        {locations.map((location) => (
-          <LocationNode
-            key={location.id}
-            location={location}
-            active={activeId === location.id}
-            animate={animate}
-            onHover={onHover}
-          />
-        ))}
+        {locations.map((location) => {
+          // The home node opens the sequence; every other node waits for the
+          // arc that ends on it.
+          const arc = connections.findIndex(
+            (connection) => connection.to === location.id,
+          );
+          const delay =
+            arc < 0 ? 0 : ARC_FIRST + arc * ARC_STAGGER + ARC_DRAW - 0.2;
+
+          return (
+            <LocationNode
+              key={location.id}
+              reveal={reveal}
+              delay={delay}
+              location={location}
+              active={activeId === location.id}
+              animate={animate}
+              onHover={onHover}
+            />
+          );
+        })}
       </group>
     </group>
   );
@@ -665,6 +823,8 @@ export default function GlobeScene({ animate, onHover, activeId }: SceneProps) {
               onImpact={handleImpact}
             />
           </PausedContext.Provider>
+
+          <DustRing animate={animate} />
 
           <DebrisBurst
             active={destroyed}

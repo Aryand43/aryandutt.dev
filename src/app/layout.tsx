@@ -6,6 +6,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { DotGrid } from "@/components/dot-grid";
 import { Spotlight } from "@/components/spotlight";
 import { siteConfig } from "@/lib/site";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
         <body className="min-h-dvh">
           <JsonLd />
           <Spotlight />
+          <DotGrid />
 
           <a
             href="#main"

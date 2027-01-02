@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HoverList } from "@/components/hover-list";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
@@ -17,7 +18,9 @@ export default function WorkPage() {
     <div className="mx-auto max-w-5xl px-6 pb-16">
       <PageIntro title="Work" />
 
-      <section
+      <HoverList
+        as="section"
+        row="a"
         aria-label="Selected work"
         className="group/list border-t border-line-soft"
       >
@@ -30,7 +33,7 @@ export default function WorkPage() {
             <ProjectCard project={project} />
           </div>
         ))}
-      </section>
+      </HoverList>
 
       {otherProjects.length > 0 ? (
         <section aria-labelledby="earlier-heading" className="pt-16">
@@ -40,13 +43,13 @@ export default function WorkPage() {
           >
             Earlier
           </h2>
-          <div className="group/list">
+          <HoverList row="a" className="group/list">
             {otherProjects.map((project) => (
               <Reveal key={project.slug}>
                 <ProjectCard project={project} />
               </Reveal>
             ))}
-          </div>
+          </HoverList>
         </section>
       ) : null}
     </div>

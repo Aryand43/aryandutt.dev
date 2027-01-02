@@ -49,6 +49,12 @@ export function SiteHeader() {
           </nav>
         </details>
       </div>
+
+      {/* Reading progress, drawn along the header's own bottom edge. */}
+      <span
+        aria-hidden
+        className="header-progress absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent"
+      />
     </header>
   );
 }

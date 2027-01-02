@@ -195,13 +195,194 @@
  */
 [data-reveal="hidden"] {
   opacity: 0;
-  transform: translateY(14px);
+  filter: blur(8px);
+  transform: translateY(22px);
 }
 
 [data-reveal="shown"] {
   transition:
-    opacity 0.7s var(--ease-out-quint),
-    transform 0.7s var(--ease-out-quint);
+    opacity 0.8s var(--ease-out-quint),
+    filter 0.8s var(--ease-out-quint),
+    transform 0.8s var(--ease-out-quint);
+}
+
+/*
+ * A section rule that draws itself from the left as its heading is revealed.
+ * Without Reveal's data attribute it is simply a full-width line.
+ */
+.draw-rule {
+  position: relative;
+}
+
+.draw-rule::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line-soft);
+  transform-origin: left;
+}
+
+[data-reveal="hidden"] .draw-rule::after,
+[data-reveal="hidden"].draw-rule::after {
+  transform: scaleX(0);
+}
+
+[data-reveal="shown"] .draw-rule::after,
+[data-reveal="shown"].draw-rule::after {
+  transition: transform 1.2s var(--ease-out-quint) 0.1s;
+}
+
+/* Hero summary: each word comes into focus in turn. */
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@utility animate-word {
+  animation: word 0.8s var(--ease-out-quint) both;
+}
+
+/* The highlight that glides between list rows (see HoverList). */
+.hover-panel {
+  background: color-mix(in oklch, var(--color-ink) 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-ink) 7%, transparent);
+}
+
+/*
+ * The hero leaves with the scroll: the text lifts and fades while the globe
+ * sinks and shrinks, so the two halves part as the page moves on.
+ */
+@keyframes hero-drift {
+  to {
+    opacity: 0;
+    transform: translateY(-56px);
+  }
+}
+
+@keyframes hero-globe-drift {
+  to {
+    opacity: 0.15;
+    transform: translateY(70px) scale(0.86);
+  }
+}
+
+/* Footer wordmark: text filled with a gradient that fades toward the baseline. */
+.wordmark {
+  color: transparent;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--color-ink) 22%, transparent),
+    color-mix(in oklch, var(--color-ink) 2%, transparent) 92%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+@keyframes wordmark-rise {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}
+
+@keyframes header-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .wordmark {
+      animation: wordmark-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .header-progress {
+      animation: header-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 75vh;
+    }
+
+    .hero-globe-drift {
+      animation: hero-globe-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+/*
+ * Experience spine. The accent line is as long as the reader has scrolled, and
+ * each role's dot lights as the line reaches it. Driven by scroll position
+ * alone; where scroll timelines are unsupported, or motion is reduced, the
+ * track and dots simply sit there unlit.
+ */
+.spine-fill {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.spine-dot {
+  background: var(--color-base);
+  box-shadow: 0 0 0 1px var(--color-ink-faint);
+}
+
+@keyframes spine-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes spine-light {
+  0%,
+  38% {
+    background: var(--color-base);
+    box-shadow: 0 0 0 1px var(--color-ink-faint);
+  }
+  42%,
+  100% {
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-accent) 18%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* In-page jumps from the section rail glide instead of cutting. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The line's end sits 60% of the way down the viewport. */
+    .spine-fill {
+      animation: spine-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+
+    .spine-dot {
+      animation: spine-light linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

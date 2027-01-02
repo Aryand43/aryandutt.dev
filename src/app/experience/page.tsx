@@ -19,10 +19,23 @@ export default function ExperiencePage() {
         description="Engineering and research roles, most recent first."
       />
 
-      <ol className="border-t border-line-soft">
+      <ol className="relative border-t border-line-soft">
+        {/* The spine: a faint track with an accent line that follows the scroll. */}
+        <li
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-[11rem] hidden w-px bg-line-soft lg:block"
+        >
+          <span className="spine-fill absolute inset-0 bg-accent" />
+        </li>
+
         {experience.map((role) => (
           <li key={role.slug}>
-            <Reveal className="grid gap-x-8 gap-y-3 border-b border-line-soft py-8 lg:grid-cols-[10rem_1fr]">
+            <Reveal className="relative grid gap-x-8 gap-y-3 border-b border-line-soft py-8 lg:grid-cols-[10rem_1fr]">
+              <span
+                aria-hidden
+                className="spine-dot absolute top-[2.45rem] left-[11rem] hidden size-[7px] -translate-x-[3px] rounded-full lg:block"
+              />
+
               <div className="lg:pt-1">
                 <p className="label">{role.period}</p>
               </div>

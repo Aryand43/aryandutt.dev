@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const SECTION = "mt-16 scroll-mt-24";
-const HEADING = "label border-b border-line-soft pb-4";
+const HEADING = "label draw-rule pb-4";
 const ROW =
   "grid gap-x-8 gap-y-1 border-b border-line-soft py-5 sm:grid-cols-[1fr_auto]";
 
@@ -51,7 +51,9 @@ export default function AboutPage() {
       </section>
 
       <section id="publications" className={SECTION}>
-        <h2 className={HEADING}>Publications</h2>
+        <Reveal className={HEADING}>
+          <h2>Publications</h2>
+        </Reveal>
         <ul>
           {publications.map((paper) => (
             <li key={paper.href}>
@@ -78,7 +80,9 @@ export default function AboutPage() {
       </section>
 
       <section id="honors" className={SECTION}>
-        <h2 className={HEADING}>Honours</h2>
+        <Reveal className={HEADING}>
+          <h2>Honours</h2>
+        </Reveal>
         <ul>
           {honors.map((honor) => (
             <li key={honor.name}>
@@ -99,7 +103,9 @@ export default function AboutPage() {
       </section>
 
       <section id="organizations" className={SECTION}>
-        <h2 className={HEADING}>University</h2>
+        <Reveal className={HEADING}>
+          <h2>University</h2>
+        </Reveal>
         <ul>
           {organizations.map((org) => (
             <li key={org.name}>
@@ -119,7 +125,9 @@ export default function AboutPage() {
       </section>
 
       <section className={SECTION}>
-        <h2 className={HEADING}>Education</h2>
+        <Reveal className={HEADING}>
+          <h2>Education</h2>
+        </Reveal>
         <ul>
           {education.map((item) => (
             <li key={item.school}>
@@ -138,7 +146,9 @@ export default function AboutPage() {
       </section>
 
       <section className={SECTION}>
-        <h2 className={HEADING}>Tools</h2>
+        <Reveal className={HEADING}>
+          <h2>Tools</h2>
+        </Reveal>
         <dl>
           {skillGroups.map((group) => (
             <div
@@ -153,7 +163,9 @@ export default function AboutPage() {
       </section>
 
       <section id="recommendations" className={SECTION}>
-        <h2 className={HEADING}>Recommendations</h2>
+        <Reveal className={HEADING}>
+          <h2>Recommendations</h2>
+        </Reveal>
         <ul className="mt-8 space-y-10">
           {recommendations.map((rec) => (
             <li key={rec.name}>

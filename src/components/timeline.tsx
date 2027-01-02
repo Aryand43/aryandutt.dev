@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { HoverList } from "@/components/hover-list";
 import { Reveal } from "@/components/reveal";
 import type { Experience } from "@/lib/data/experience";
 
@@ -13,7 +14,7 @@ export function TimelinePreview({ items }: { items: Experience[] }) {
   const [open, setOpen] = React.useState<string | null>(null);
 
   return (
-    <ol className="group/list">
+    <HoverList as="ol" row="li" className="group/list">
       {items.map((role) => {
         const expanded = open === role.slug;
         const panelId = `role-${role.slug}`;
@@ -78,6 +79,6 @@ export function TimelinePreview({ items }: { items: Experience[] }) {
           </li>
         );
       })}
-    </ol>
+    </HoverList>
   );
 }
